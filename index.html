@@ -97,14 +97,16 @@ $("dbtn").onclick=async()=>{
 };
 
 // تحميل الكشف PDF: الباك اند بيولّد ملف PDF ويرجع رابط تحميله
+// (بنفتح التبويب فور الضغطة عشان المتصفح مايحجبوش بعد انتظار السيرفر)
 $("pdf").onclick=async(e)=>{
   e.preventDefault();
+  const w=window.open("","_blank");
   $("pmsg").className="msg";$("pmsg").textContent="جاري تجهيز الـ PDF...";
   try{
     const j=await api({action:"pdf",phone:$("dphone").value.trim(),pin:$("dpin").value.trim()});
-    if(j.ok&&j.url){$("pmsg").textContent="";window.open(j.url,"_blank")}
-    else{$("pmsg").className="msg bad";$("pmsg").textContent=j.message||"مقدرتش أجهّز الـ PDF، حاول تاني"}
-  }catch(err){$("pmsg").className="msg bad";$("pmsg").textContent="في مشكلة في الاتصال، حاول تاني"}
+    if(j.ok&&j.url){$("pmsg").textContent="";if(w){w.location=j.url}else{window.open(j.url,"_blank")}}
+    else{$("pmsg").className="msg bad";$("pmsg").textContent=j.message||"مقدرتش أجهّز الـ PDF، حاول تاني";if(w)w.close()}
+  }catch(err){$("pmsg").className="msg bad";$("pmsg").textContent="في مشكلة في الاتصال، حاول تاني";if(w)w.close()}
 };
 </script>
 </body>
