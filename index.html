@@ -14,8 +14,7 @@ button{width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;backg
 button.sec{background:transparent;color:#bdb8d8;border:1px solid #4a4380;font-size:15px;font-weight:normal}
 button:disabled{opacity:.5}.msg{margin-top:14px;font-size:16px;min-height:22px}.ok{color:#7be0a0}.bad{color:#ff8a8a}
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}td,th{border-bottom:1px solid #4a4380;padding:8px 4px;text-align:right}
-.hide{display:none}a.btn{display:block;text-align:center;text-decoration:none;margin-top:12px;padding:14px;border-radius:14px;background:#25d366;color:#07210f;font-weight:bold}
-a.btn.gold{background:#f5c542;color:#12121c}
+.hide{display:none}a.btn.gold{background:#f5c542;color:#12121c}a.btn{display:block;text-align:center;text-decoration:none;margin-top:12px;padding:14px;border-radius:14px;background:#25d366;color:#07210f;font-weight:bold}
 </style>
 </head>
 <body>
@@ -26,7 +25,7 @@ a.btn.gold{background:#f5c542;color:#12121c}
   <h1>تسجيل الحضور</h1>
   <p id="today"></p>
   <label>الفرقة</label>
-  <select id="year"><option value="">اختر</option><option>الأولى</option><option>الثانية</option><option>الثالثة</option><option>الرابعة</option></select>
+  <select id="year"><option value="">اختر</option><option>الثالثة</option><option>الرابعة</option></select>
   <label>الاسم</label>
   <input id="name" placeholder="الاسم ثلاثي" autocomplete="off">
   <button id="btn">تسجيل</button>
@@ -52,9 +51,9 @@ a.btn.gold{background:#f5c542;color:#12121c}
   <h1 id="hello"></h1>
   <p id="rinfo"></p>
   <table id="tbl"></table>
-  <a class="btn" id="wa" target="_blank" rel="noopener">إرسال الكشف على واتساب</a>
-  <a class="btn gold" id="pdf" href="#">تحميل الكشف PDF</a>
-  <div class="msg" id="pmsg"></div>
+  <button id="send">إرسال للدكتور (PDF)</button>
+  <div class="msg" id="smsg"></div>
+  <a class="btn gold hide" id="dl">فتح / تحميل الكشف PDF</a>
   <button class="sec" id="out">خروج</button>
 </div>
 
@@ -65,9 +64,10 @@ const URL_API = "https://script.google.com/macros/s/AKfycbyzJTQa1dWhZeLS9eXCwF3G
 const $=id=>document.getElementById(id);
 const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const d=new Date();$("today").textContent=days[d.getDay()]+" "+d.toLocaleDateString("ar-EG");
+function b64blob(b){const a=atob(b),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:"application/pdf"})}
 function show(v){["studentView","loginView","reportView"].forEach(x=>$(x).classList.add("hide"));$(v).classList.remove("hide")}
 async function api(o){const r=await fetch(URL_API,{method:"POST",body:JSON.stringify(o)});return r.json()}
-$("toDoc").onclick=()=>show("loginView");$("toStu").onclick=()=>show("studentView");$("out").onclick=()=>{$("dpin").value="";pdfUrl=null;$("pdf").href="#";$("pdf").removeAttribute("target");$("pmsg").textContent="";show("studentView")};
+$("toDoc").onclick=()=>show("loginView");$("toStu").onclick=()=>show("studentView");$("out").onclick=()=>{$("dpin").value="";show("studentView")};
 
 $("btn").onclick=async()=>{
   const year=$("year").value,name=$("name").value.trim();
@@ -89,32 +89,23 @@ $("dbtn").onclick=async()=>{
       const t=$("tbl");t.innerHTML="";
       const h=t.insertRow();["م","الاسم","الفرقة","الوقت","الحالة"].forEach(x=>{const c=document.createElement("th");c.textContent=x;h.appendChild(c)});
       j.rows.forEach((r,i)=>{const tr=t.insertRow();[i+1,r.name,r.year,r.time,r.status].forEach(x=>{tr.insertCell().textContent=x})});
-      $("wa").href="https://wa.me/"+j.waNumber+"?text="+encodeURIComponent(j.text);
-      pdfUrl=null;$("pdf").href="#";$("pdf").removeAttribute("target");$("pmsg").textContent="";
+      window.PDF=j;$("dl").classList.add("hide");$("smsg").textContent="";
       show("reportView");
     }
   }catch(e){$("dmsg").className="msg bad";$("dmsg").textContent="في مشكلة في الاتصال"}
   $("dbtn").disabled=false;
 };
-
-// تحميل الكشف PDF: الباك اند بيولّد ملف PDF ويرجع رابط تحميله
-// (بنفتح التبويب فور الضغطة عشان المتصفح مايحجبوش بعد انتظار السيرفر،
-// ولو اتحجب بنحوّل الزرار نفسه لرابط مباشر والضغطة التانية بتنزّل)
-let pdfUrl=null;
-$("pdf").onclick=async(e)=>{
-  if(pdfUrl){return}
-  e.preventDefault();
-  const w=window.open("","_blank");
-  $("pmsg").className="msg";$("pmsg").textContent="جاري تجهيز الـ PDF...";
-  try{
-    const j=await api({action:"pdf",phone:$("dphone").value.trim(),pin:$("dpin").value.trim()});
-    if(j.ok&&j.url){
-      pdfUrl=j.url;const a=$("pdf");a.href=j.url;a.target="_blank";
-      if(w){w.location=j.url;$("pmsg").textContent=""}
-      else{$("pmsg").className="msg ok";$("pmsg").textContent="تم تجهيز الكشف — دوس على الزرار تاني للتحميل"}
-    }
-    else{$("pmsg").className="msg bad";$("pmsg").textContent=j.message||"مقدرتش أجهّز الـ PDF، حاول تاني";if(w)w.close()}
-  }catch(err){$("pmsg").className="msg bad";$("pmsg").textContent="في مشكلة في الاتصال، حاول تاني";if(w)w.close()}
+$("send").onclick=async()=>{
+  const j=window.PDF;$("send").disabled=true;$("smsg").className="msg";
+  let n=5;const iv=setInterval(()=>{$("smsg").textContent="جاري تجهيز الكشف... انتظر "+n+" ثواني";if(--n<0)clearInterval(iv)},1000);
+  $("smsg").textContent="جاري تجهيز الكشف... انتظر 5 ثواني";
+  await new Promise(r=>setTimeout(r,1500));
+  clearInterval(iv);
+  const blob=b64blob(j.pdf),file=new File([blob],j.pdfName,{type:"application/pdf"});
+  const url=URL.createObjectURL(blob);$("dl").href=url;$("dl").download=j.pdfName;$("dl").classList.remove("hide");
+  $("smsg").className="msg ok";$("smsg").textContent="الكشف جاهز";
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"كشف الحضور"})}catch(e){}}
+  $("send").disabled=false;
 };
 </script>
 </body>
