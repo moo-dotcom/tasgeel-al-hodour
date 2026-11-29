@@ -3,110 +3,245 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تسجيل الحضور</title>
+<title>تسجيل الحضور - مؤسسة مصر المستقبل</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#12121c;color:#f2f0ea;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-.card{width:100%;max-width:440px;background:#24203f;border:2px solid #7657d6;border-radius:24px;padding:24px}
-h1{margin:0 0 4px;font-size:22px;color:#f5c542}p{margin:0 0 18px;color:#bdb8d8;font-size:14px}
+.card{width:100%;max-width:460px;background:#24203f;border:2px solid #7657d6;border-radius:24px;padding:24px}
+h1{margin:0 0 6px;font-size:21px;color:#f5c542;line-height:1.5}p{margin:0 0 16px;color:#bdb8d8;font-size:14px}
 label{display:block;margin:12px 0 6px;font-size:15px}
 select,input{width:100%;padding:14px;border-radius:12px;border:1px solid #4a4380;background:#16132b;color:#fff;font-size:17px}
-button{width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#12121c;font-size:18px;font-weight:bold;cursor:pointer}
+button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#12121c;font-size:18px;font-weight:bold;cursor:pointer}
 button.sec{background:transparent;color:#bdb8d8;border:1px solid #4a4380;font-size:15px;font-weight:normal}
-button:disabled{opacity:.5}.msg{margin-top:14px;font-size:16px;min-height:22px}.ok{color:#7be0a0}.bad{color:#ff8a8a}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}td,th{border-bottom:1px solid #4a4380;padding:8px 4px;text-align:right}
-.hide{display:none}a.btn.gold{background:#f5c542;color:#12121c}a.btn{display:block;text-align:center;text-decoration:none;margin-top:12px;padding:14px;border-radius:14px;background:#25d366;color:#07210f;font-weight:bold}
+button.mini{width:auto;margin:0;padding:6px 10px;font-size:13px;background:#5a2d3d;color:#ffd0d0}
+button:disabled{opacity:.5}.msg{margin-top:12px;font-size:16px;min-height:22px}.ok{color:#7be0a0}.bad{color:#ff8a8a}.warn{color:#f5c542}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}td,th{border-bottom:1px solid #4a4380;padding:7px 3px;text-align:right}
+.hide{display:none}.row{display:flex;gap:8px}.row>*{flex:1}
+a.btn{display:block;text-align:center;text-decoration:none;margin-top:12px;padding:14px;border-radius:14px;background:#f5c542;color:#12121c;font-weight:bold}
+.credit{margin-top:22px;padding-top:12px;border-top:1px solid #4a4380;text-align:center;font-size:13px;color:#bdb8d8}.credit b{color:#f5c542}.day{background:#16132b;border:1px solid #4a4380;color:#fff;font-weight:normal;text-align:right;font-size:16px}
 </style>
 </head>
 <body>
 <div class="card">
 
-<!-- شاشة التسجيل للطلاب -->
-<div id="studentView">
+<div id="home">
+  <h1 id="title">أهلاً بكم في تسجيل حضور مؤسسة مصر المستقبل</h1>
+  <button id="enter">دخول</button>
+  <div class="msg warn" id="qinfoHome"></div>
+</div>
+
+<div id="roles" class="hide">
+  <h1>الدخول كـ</h1>
+  <button id="rSup">مشرف</button>
+  <button id="rDoc">دكتور</button>
+  <button class="sec" data-go="home">رجوع</button>
+</div>
+
+<div id="login" class="hide">
+  <h1 id="loginTitle"></h1>
+  <div id="inviteBox" class="hide"><label>كود الدعوة</label><input id="invite" autocomplete="off"></div>
+  <label>اليوزر</label><input id="user" autocomplete="username" autocapitalize="off">
+  <label>الباسورد</label><input id="pass" type="password" autocomplete="current-password">
+  <button id="loginBtn">دخول</button>
+  <button class="sec hide" id="toggleSign">أول مرة؟ أنشئ حساب</button>
+  <div class="msg" id="lmsg"></div>
+  <button class="sec" data-go="roles">رجوع</button>
+</div>
+
+<div id="sup" class="hide">
   <h1>تسجيل الحضور</h1>
   <p id="today"></p>
   <label>الفرقة</label>
   <select id="year"><option value="">اختر</option><option>الثالثة</option><option>الرابعة</option></select>
-  <label>الاسم</label>
-  <input id="name" placeholder="الاسم ثلاثي" autocomplete="off">
-  <button id="btn">تسجيل</button>
-  <div class="msg" id="msg"></div>
-  <button class="sec" id="toDoc">دخول الدكتور</button>
-</div>
-
-<!-- شاشة دخول الدكتور -->
-<div id="loginView" class="hide">
-  <h1>دخول الدكتور</h1>
-  <p>اكتب رقمك والرمز السري</p>
-  <label>رقم الموبايل</label>
-  <input id="dphone" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="off">
-  <label>الرمز السري</label>
-  <input id="dpin" type="password" inputmode="numeric" autocomplete="off">
-  <button id="dbtn">دخول</button>
-  <div class="msg" id="dmsg"></div>
-  <button class="sec" id="toStu">رجوع</button>
-</div>
-
-<!-- شاشة كشف الدكتور -->
-<div id="reportView" class="hide">
-  <h1 id="hello"></h1>
-  <p id="rinfo"></p>
-  <table id="tbl"></table>
-  <button id="send">إرسال للدكتور (PDF)</button>
+  <div id="nameBox" class="hide">
+    <label>اسم الطالب</label>
+    <input id="name" list="names" autocomplete="off" placeholder="اكتب الاسم">
+    <datalist id="names"></datalist>
+    <button id="send">إرسال</button>
+  </div>
   <div class="msg" id="smsg"></div>
-  <a class="btn gold hide" id="dl">فتح / تحميل الكشف PDF</a>
-  <button class="sec" id="out">خروج</button>
+  <div class="msg warn" id="qinfo"></div>
+  <button class="sec" id="supOut">خروج</button>
 </div>
 
+<div id="doc" class="hide">
+  <h1 id="hello">أهلاً بحضرتك يا دكتور</h1>
+  <label>الفرقة</label>
+  <select id="dyear"><option value="">اختر</option><option>الثالثة</option><option>الرابعة</option></select>
+  <div id="daysBox" class="hide">
+    <label>أيام الحضور</label>
+    <div id="daysList"></div>
+    <button id="termBtn">تحميل حضور الترم كله (PDF)</button>
+    <div class="msg" id="tmsg"></div>
+  </div>
+  <button class="sec hide" id="admBtn">إدارة الحسابات</button>
+  <button class="sec" id="docOut">خروج</button>
+</div>
+
+<div id="dayv" class="hide">
+  <h1 id="dayTitle"></h1>
+  <table id="tbl"></table>
+  <label>إضافة طالب لليوم ده</label>
+  <input id="addName" placeholder="الاسم" autocomplete="off">
+  <input id="addTime" type="time" style="margin-top:8px">
+  <button class="sec" id="addBtn">إضافة</button>
+  <button id="pdfBtn">إرسال / تحميل الكشف (PDF)</button>
+  <div class="msg" id="dmsg"></div>
+  <button class="sec" data-go="doc">رجوع</button>
+</div>
+
+<div id="setup" class="hide">
+  <h1>إعداد أول مرة: حساب الأدمن</h1>
+  <p>اكتب اليوزر والباسورد بتوعك. الصفحة دي بتظهر مرة واحدة بس.</p>
+  <label>اليوزر</label><input id="su" autocapitalize="off">
+  <label>الباسورد (6 حروف على الأقل)</label><input id="sp" type="password">
+  <button id="sbtn">إنشاء الحساب</button>
+  <div class="msg" id="smsg2"></div>
+</div>
+
+<div id="adm" class="hide">
+  <h1>إدارة الحسابات</h1>
+  <p id="ainfo"></p>
+  <label>يوزر المشرف</label><input id="au" autocapitalize="off">
+  <label>باسورد المشرف</label><input id="ap" type="text" autocomplete="off">
+  <button id="asup">حفظ حساب المشرف</button>
+  <label>يوزر الدكتور</label><input id="adu" autocapitalize="off">
+  <label>باسورد الدكتور</label><input id="adp" type="text" autocomplete="off">
+  <button id="asdoc">حفظ حساب الدكتور (بيغير القديم)</button>
+  <label>كود دعوة الدكتور</label><input id="ac" autocomplete="off">
+  <button id="ainv">حفظ الكود</button>
+  <button class="sec" id="adoc">مسح حساب الدكتور (يعمل حساب جديد)</button>
+  <div class="msg" id="amsg"></div>
+  <button class="sec hide" id="delDay">حذف اليوم كله (أدمن)</button>
+  <button class="sec" data-go="doc">رجوع</button>
+</div>
+
+<div id="dl" class="hide"><a class="btn" id="dlA">فتح / تحميل الـ PDF</a></div>
+<div class="credit" dir="ltr">Powered by <b>Mohamed Ahmed</b></div>
 </div>
 <script>
-// ضع هنا رابط Web App بعد نشر الكود
-const URL_API = "https://script.google.com/macros/s/AKfycbyzJTQa1dWhZeLS9eXCwF3GO_n7FmMeusb7bg5gVLZ67gm1eKkhh7Y8M65P7pJedf-Flw/exec";
+const URL_API="https://script.google.com/macros/s/AKfycbyzJTQa1dWhZeLS9eXCwF3GO_n7FmMeusb7bg5gVLZ67gm1eKkhh7Y8M65P7pJedf-Flw/exec";
 const $=id=>document.getElementById(id);
+const VIEWS=["home","roles","login","sup","doc","dayv","setup","adm"];
 const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-const d=new Date();$("today").textContent=days[d.getDay()]+" "+d.toLocaleDateString("ar-EG");
-function b64blob(b){const a=atob(b),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:"application/pdf"})}
-function show(v){["studentView","loginView","reportView"].forEach(x=>$(x).classList.add("hide"));$(v).classList.remove("hide")}
-async function api(o){const r=await fetch(URL_API,{method:"POST",body:JSON.stringify(o)});return r.json()}
-$("toDoc").onclick=()=>show("loginView");$("toStu").onclick=()=>show("studentView");$("out").onclick=()=>{$("dpin").value="";show("studentView")};
+function show(v){VIEWS.forEach(x=>$(x).classList.add("hide"));$(v).classList.remove("hide");$("dl").classList.add("hide")}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+const DEMO=URL_API==="DEMO";
+async function api(o){const t=localStorage.getItem("tk"),body=JSON.stringify(Object.assign({token:t},o));
+  if(DEMO){await new Promise(r=>setTimeout(r,150));return JSON.parse(doPost({postData:{contents:body}}).s)}
+  const r=await fetch(URL_API,{method:"POST",body});return r.json()}
+function setMsg(id,t,c){$(id).className="msg "+(c||"");$(id).textContent=t}
+const d0=new Date();$("today").textContent=days[d0.getDay()]+" "+d0.toLocaleDateString("ar-EG");
 
-$("btn").onclick=async()=>{
-  const year=$("year").value,name=$("name").value.trim();
-  if(!year||name.split(/\s+/).length<2){$("msg").className="msg bad";$("msg").textContent="اختر الفرقة واكتب الاسم كامل";return}
-  $("btn").disabled=true;$("msg").className="msg";$("msg").textContent="جاري التسجيل...";
-  try{const j=await api({action:"register",year,name});$("msg").className="msg "+(j.ok?"ok":"bad");$("msg").textContent=j.message;if(j.ok)$("name").value=""}
-  catch(e){$("msg").className="msg bad";$("msg").textContent="في مشكلة في الاتصال، حاول تاني"}
-  $("btn").disabled=false;
-};
-
-$("dbtn").onclick=async()=>{
-  $("dbtn").disabled=true;$("dmsg").className="msg";$("dmsg").textContent="جاري التحقق...";
+// ---- دخول ----
+let ROLE="",SIGN=false,tap=0;
+$("title").onclick=()=>{if(++tap>=5){tap=0;openLogin("admin")}};
+$("enter").onclick=()=>show("roles");
+$("rSup").onclick=()=>openLogin("supervisor");
+$("rDoc").onclick=()=>openLogin("doctor");
+function openLogin(r){ROLE=r;SIGN=false;$("user").value="";$("pass").value="";setMsg("lmsg","");
+  $("loginTitle").textContent=r==="supervisor"?"دخول المشرف":r==="doctor"?"دخول الدكتور":"دخول الأدمن";
+  $("toggleSign").classList.toggle("hide",r!=="doctor");applySign();show("login")}
+function applySign(){$("inviteBox").classList.toggle("hide",!SIGN);$("loginBtn").textContent=SIGN?"إنشاء الحساب":"دخول";
+  $("toggleSign").textContent=SIGN?"عندي حساب":"أول مرة؟ أنشئ حساب"}
+$("toggleSign").onclick=()=>{SIGN=!SIGN;applySign()};
+$("loginBtn").onclick=async()=>{
+  $("loginBtn").disabled=true;setMsg("lmsg","جاري التحقق...");
   try{
-    const j=await api({action:"report",phone:$("dphone").value.trim(),pin:$("dpin").value.trim()});
-    if(!j.ok){$("dmsg").className="msg bad";$("dmsg").textContent=j.message}
-    else{
-      $("hello").textContent="أهلاً بحضرتك يا دكتور "+j.doctor;
-      $("rinfo").textContent=j.day+" "+j.date+" - العدد: "+j.rows.length;
-      const t=$("tbl");t.innerHTML="";
-      const h=t.insertRow();["م","الاسم","الفرقة","الوقت","الحالة"].forEach(x=>{const c=document.createElement("th");c.textContent=x;h.appendChild(c)});
-      j.rows.forEach((r,i)=>{const tr=t.insertRow();[i+1,r.name,r.year,r.time,r.status].forEach(x=>{tr.insertCell().textContent=x})});
-      window.PDF=j;$("dl").classList.add("hide");$("smsg").textContent="";
-      show("reportView");
+    if(SIGN){
+      const j=await api({action:"signupDoctor",invite:$("invite").value,username:$("user").value,password:$("pass").value});
+      setMsg("lmsg",j.message,j.ok?"ok":"bad");if(j.ok){SIGN=false;applySign()}
+    }else{
+      const j=await api({action:"login",role:ROLE,username:$("user").value,password:$("pass").value});
+      if(!j.ok){setMsg("lmsg",j.message,"bad")}
+      else{localStorage.setItem("tk",j.token);localStorage.setItem("role",j.role);$("pass").value="";enterRole(j.role)}
     }
-  }catch(e){$("dmsg").className="msg bad";$("dmsg").textContent="في مشكلة في الاتصال"}
-  $("dbtn").disabled=false;
+  }catch(e){setMsg("lmsg","في مشكلة في الاتصال","bad")}
+  $("loginBtn").disabled=false;
 };
-$("send").onclick=async()=>{
-  const j=window.PDF;$("send").disabled=true;$("smsg").className="msg";
-  let n=5;const iv=setInterval(()=>{$("smsg").textContent="جاري تجهيز الكشف... انتظر "+n+" ثواني";if(--n<0)clearInterval(iv)},1000);
-  $("smsg").textContent="جاري تجهيز الكشف... انتظر 5 ثواني";
-  await new Promise(r=>setTimeout(r,1500));
-  clearInterval(iv);
-  const blob=b64blob(j.pdf),file=new File([blob],j.pdfName,{type:"application/pdf"});
-  const url=URL.createObjectURL(blob);$("dl").href=url;$("dl").download=j.pdfName;$("dl").classList.remove("hide");
-  $("smsg").className="msg ok";$("smsg").textContent="الكشف جاهز";
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"كشف الحضور"})}catch(e){}}
-  $("send").disabled=false;
+function enterRole(r){if(r==="supervisor"){show("sup");flush()}else{$("admBtn").classList.toggle("hide",r!=="admin");show("doc")}}
+function logout(){localStorage.removeItem("tk");localStorage.removeItem("role");show("home")}
+$("supOut").onclick=logout;$("docOut").onclick=logout;
+
+// ---- المشرف: تسجيل + أوفلاين ----
+const Q=()=>JSON.parse(localStorage.getItem("q")||"[]");
+const saveQ=q=>{localStorage.setItem("q",JSON.stringify(q));qui()};
+function qui(){const n=Q().length;const t=n?("في الانتظار للرفع: "+n+" (هتترفع لوحدها لما النت يرجع)"):"";$("qinfo").textContent=t;$("qinfoHome").textContent=t}
+qui();
+$("year").onchange=async()=>{const y=$("year").value;$("nameBox").classList.toggle("hide",!y);if(!y)return;
+  const c=localStorage.getItem("n_"+y);if(c)fill(JSON.parse(c));
+  try{const j=await api({action:"names",year:y});if(j.ok){localStorage.setItem("n_"+y,JSON.stringify(j.names));fill(j.names)}}catch(e){}};
+function fill(a){$("names").innerHTML="";a.forEach(n=>{const o=document.createElement("option");o.value=n;$("names").appendChild(o)})}
+$("send").onclick=()=>{
+  const year=$("year").value,name=$("name").value.trim().replace(/\s+/g," ");
+  if(!year||name.split(" ").length<2){setMsg("smsg","اختر الفرقة واكتب الاسم كامل","bad");return}
+  const q=Q();q.push({year,name,ts:Date.now()});saveQ(q);
+  $("name").value="";setMsg("smsg","تم تسجيل: "+name,"ok");flush();
 };
+let busy=false;
+async function flush(){
+  if(busy||!localStorage.getItem("tk"))return;const q=Q();if(!q.length)return;busy=true;
+  try{
+    const j=await api({action:"register",entries:q});
+    if(j.expired){localStorage.removeItem("tk");setMsg("smsg","انتهت الجلسة، ادخل تاني (الأسماء محفوظة)","warn");show("login");ROLE="supervisor";openLogin("supervisor")}
+    else if(j.ok){saveQ(Q().slice(q.length));
+      const dups=j.results.filter(r=>r.status==="dup").map(r=>r.name);
+      if(dups.length)setMsg("smsg","متسجل قبل كده النهارده: "+dups.join("، "),"warn")}
+  }catch(e){}
+  busy=false;
+}
+window.addEventListener("online",flush);setInterval(flush,20000);
+
+// ---- الدكتور ----
+function b64blob(b){const a=atob(b),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:DEMO?"text/html;charset=utf-8":"application/pdf"})}
+async function deliver(msgId,pdf,name){
+  let n=5;setMsg(msgId,"جاري تجهيز الكشف... انتظر "+n+" ثواني");
+  const iv=setInterval(()=>{if(--n>0)setMsg(msgId,"جاري تجهيز الكشف... انتظر "+n+" ثواني")},1000);
+  await new Promise(r=>setTimeout(r,1500));clearInterval(iv);
+  const blob=b64blob(pdf),file=new File([blob],name,{type:"application/pdf"});if(DEMO){window.open(URL.createObjectURL(blob),"_blank")}
+  const a=$("dlA");a.href=URL.createObjectURL(blob);a.download=name;$("dl").classList.remove("hide");
+  setMsg(msgId,"الكشف جاهز","ok");
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name})}catch(e){}}
+}
+function expired(){logout();alert("انتهت الجلسة، ادخل تاني")}
+let DY="",DD="";
+$("dyear").onchange=async()=>{DY=$("dyear").value;$("daysBox").classList.toggle("hide",!DY);if(!DY)return;
+  $("daysList").textContent="جاري التحميل...";
+  const j=await api({action:"days",year:DY});if(j.expired)return expired();
+  $("daysList").innerHTML="";
+  if(!j.days.length){$("daysList").textContent="مفيش حضور متسجل لسه";return}
+  j.days.forEach(x=>{const b=document.createElement("button");b.className="day";b.textContent=x.day+" "+x.date+"  (عدد: "+x.count+")";b.onclick=()=>openDay(x);$("daysList").appendChild(b)});
+};
+async function openDay(x){$("delDay").classList.toggle("hide",localStorage.getItem("role")!=="admin");DD=x.date;show("dayv");$("dayTitle").textContent=x.day+" "+x.date+" - الفرقة "+DY;setMsg("dmsg","");await loadDay()}
+let CUR=null;
+async function loadDay(){
+  const j=await api({action:"day",year:DY,date:DD});if(j.expired)return expired();CUR=j;
+  const t=$("tbl");t.innerHTML="";const h=t.insertRow();["م","الاسم","الوقت","الحالة","سجّله",""].forEach(x=>{const c=document.createElement("th");c.textContent=x;h.appendChild(c)});
+  j.rows.forEach((r,i)=>{const tr=t.insertRow();[i+1,r.name,r.time,r.status,r.by||"-"].forEach(x=>tr.insertCell().textContent=x);
+    const c=tr.insertCell(),b=document.createElement("button");b.className="mini";b.textContent="حذف";
+    b.onclick=async()=>{if(!confirm("حذف "+r.name+" من اليوم ده؟"))return;await api({action:"del",year:DY,date:DD,name:r.name});loadDay()};c.appendChild(b)});
+}
+$("delDay").onclick=async()=>{if(!confirm("تمسح كل حضور اليوم ده؟"))return;await api({action:"delDay",year:DY,date:DD});show("doc");$("dyear").onchange()};
+$("addBtn").onclick=async()=>{const n=$("addName").value.trim();if(!n)return;
+  const j=await api({action:"add",year:DY,date:DD,name:n,time:$("addTime").value||"09:00"});
+  if(j.ok){$("addName").value="";setMsg("dmsg","تمت الإضافة","ok");loadDay()}else setMsg("dmsg",j.message||"حصل خطأ","bad")};
+$("pdfBtn").onclick=async()=>{$("pdfBtn").disabled=true;await loadDay();if(CUR)await deliver("dmsg",CUR.pdf,CUR.pdfName);$("pdfBtn").disabled=false};
+$("termBtn").onclick=async()=>{$("termBtn").disabled=true;setMsg("tmsg","جاري التجهيز...");
+  const j=await api({action:"all",year:DY});if(j.expired){$("termBtn").disabled=false;return expired()}
+  await deliver("tmsg",j.pdf,j.pdfName);$("termBtn").disabled=false};
+
+// ---- إعداد الأدمن وإدارة الحسابات ----
+$("sbtn").onclick=async()=>{const j=await api({action:"setupAdmin",username:$("su").value,password:$("sp").value});
+  setMsg("smsg2",j.message,j.ok?"ok":"bad");if(j.ok){$("sp").value="";setTimeout(()=>openLogin("admin"),800)}};
+$("admBtn").onclick=async()=>{show("adm");setMsg("amsg","");const j=await api({action:"adminInfo"});if(j.expired)return expired();
+  $("ainfo").textContent="المشرف الحالي: "+(j.supervisor||"لسه مفيش")+" | الدكتور: "+(j.doctor||"لسه معملش حساب")+" | كود الدعوة: "+(j.invite||"لسه مفيش")};
+$("asup").onclick=async()=>{const j=await api({action:"setSupervisor",username:$("au").value,password:$("ap").value});setMsg("amsg",j.message,j.ok?"ok":"bad");if(j.ok){$("ap").value="";$("admBtn").onclick()}};
+$("asdoc").onclick=async()=>{const j=await api({action:"setDoctor",username:$("adu").value,password:$("adp").value});setMsg("amsg",j.message,j.ok?"ok":"bad");if(j.ok){$("adp").value="";$("admBtn").onclick()}};
+$("ainv").onclick=async()=>{const j=await api({action:"setInvite",code:$("ac").value});setMsg("amsg",j.message,j.ok?"ok":"bad");if(j.ok)$("admBtn").onclick()};
+$("adoc").onclick=async()=>{if(!confirm("تمسح حساب الدكتور؟"))return;const j=await api({action:"resetDoctor"});setMsg("amsg",j.message,j.ok?"ok":"bad");$("admBtn").onclick()};
+(async function(){try{const j=await api({action:"status"});if(j.ok&&!j.hasAdmin){show("setup")}}catch(e){}})();
+
+// فتح تلقائي لو الجلسة لسه شغالة
+(function(){const r=localStorage.getItem("role"),t=localStorage.getItem("tk");if(t&&r){enterRole(r)}})();
 </script>
 </body>
 </html>
