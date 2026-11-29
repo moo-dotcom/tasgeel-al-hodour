@@ -67,7 +67,7 @@ const days=["الأحد","الاثنين","الثلاثاء","الأربعاء",
 const d=new Date();$("today").textContent=days[d.getDay()]+" "+d.toLocaleDateString("ar-EG");
 function show(v){["studentView","loginView","reportView"].forEach(x=>$(x).classList.add("hide"));$(v).classList.remove("hide")}
 async function api(o){const r=await fetch(URL_API,{method:"POST",body:JSON.stringify(o)});return r.json()}
-$("toDoc").onclick=()=>show("loginView");$("toStu").onclick=()=>show("studentView");$("out").onclick=()=>{$("dpin").value="";show("studentView")};
+$("toDoc").onclick=()=>show("loginView");$("toStu").onclick=()=>show("studentView");$("out").onclick=()=>{$("dpin").value="";pdfUrl=null;$("pdf").href="#";$("pdf").removeAttribute("target");$("pmsg").textContent="";show("studentView")};
 
 $("btn").onclick=async()=>{
   const year=$("year").value,name=$("name").value.trim();
@@ -90,6 +90,7 @@ $("dbtn").onclick=async()=>{
       const h=t.insertRow();["م","الاسم","الفرقة","الوقت","الحالة"].forEach(x=>{const c=document.createElement("th");c.textContent=x;h.appendChild(c)});
       j.rows.forEach((r,i)=>{const tr=t.insertRow();[i+1,r.name,r.year,r.time,r.status].forEach(x=>{tr.insertCell().textContent=x})});
       $("wa").href="https://wa.me/"+j.waNumber+"?text="+encodeURIComponent(j.text);
+      pdfUrl=null;$("pdf").href="#";$("pdf").removeAttribute("target");$("pmsg").textContent="";
       show("reportView");
     }
   }catch(e){$("dmsg").className="msg bad";$("dmsg").textContent="في مشكلة في الاتصال"}
@@ -97,14 +98,21 @@ $("dbtn").onclick=async()=>{
 };
 
 // تحميل الكشف PDF: الباك اند بيولّد ملف PDF ويرجع رابط تحميله
-// (بنفتح التبويب فور الضغطة عشان المتصفح مايحجبوش بعد انتظار السيرفر)
+// (بنفتح التبويب فور الضغطة عشان المتصفح مايحجبوش بعد انتظار السيرفر،
+// ولو اتحجب بنحوّل الزرار نفسه لرابط مباشر والضغطة التانية بتنزّل)
+let pdfUrl=null;
 $("pdf").onclick=async(e)=>{
+  if(pdfUrl){return}
   e.preventDefault();
   const w=window.open("","_blank");
   $("pmsg").className="msg";$("pmsg").textContent="جاري تجهيز الـ PDF...";
   try{
     const j=await api({action:"pdf",phone:$("dphone").value.trim(),pin:$("dpin").value.trim()});
-    if(j.ok&&j.url){$("pmsg").textContent="";if(w){w.location=j.url}else{window.open(j.url,"_blank")}}
+    if(j.ok&&j.url){
+      pdfUrl=j.url;const a=$("pdf");a.href=j.url;a.target="_blank";
+      if(w){w.location=j.url;$("pmsg").textContent=""}
+      else{$("pmsg").className="msg ok";$("pmsg").textContent="تم تجهيز الكشف — دوس على الزرار تاني للتحميل"}
+    }
     else{$("pmsg").className="msg bad";$("pmsg").textContent=j.message||"مقدرتش أجهّز الـ PDF، حاول تاني";if(w)w.close()}
   }catch(err){$("pmsg").className="msg bad";$("pmsg").textContent="في مشكلة في الاتصال، حاول تاني";if(w)w.close()}
 };
