@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسجيل الحضور</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#12121c;color:#f2f0ea;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{width:100%;max-width:440px;background:#24203f;border:2px solid #7657d6;border-radius:24px;padding:24px}
+h1{margin:0 0 4px;font-size:22px;color:#f5c542}p{margin:0 0 18px;color:#bdb8d8;font-size:14px}
+label{display:block;margin:12px 0 6px;font-size:15px}
+select,input{width:100%;padding:14px;border-radius:12px;border:1px solid #4a4380;background:#16132b;color:#fff;font-size:17px}
+button{width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#12121c;font-size:18px;font-weight:bold;cursor:pointer}
+button.sec{background:transparent;color:#bdb8d8;border:1px solid #4a4380;font-size:15px;font-weight:normal}
+button:disabled{opacity:.5}.msg{margin-top:14px;font-size:16px;min-height:22px}.ok{color:#7be0a0}.bad{color:#ff8a8a}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}td,th{border-bottom:1px solid #4a4380;padding:8px 4px;text-align:right}
+.hide{display:none}a.btn{display:block;text-align:center;text-decoration:none;margin-top:12px;padding:14px;border-radius:14px;background:#25d366;color:#07210f;font-weight:bold}
+a.btn.gold{background:#f5c542;color:#12121c}
+</style>
+</head>
+<body>
+<div class="card">
+
+<!-- شاشة التسجيل للطلاب -->
+<div id="studentView">
+  <h1>تسجيل الحضور</h1>
+  <p id="today"></p>
+  <label>الفرقة</label>
+  <select id="year"><option value="">اختر</option><option>الأولى</option><option>الثانية</option><option>الثالثة</option><option>الرابعة</option></select>
+  <label>الاسم</label>
+  <input id="name" placeholder="الاسم ثلاثي" autocomplete="off">
+  <button id="btn">تسجيل</button>
+  <div class="msg" id="msg"></div>
+  <button class="sec" id="toDoc">دخول الدكتور</button>
+</div>
+
+<!-- شاشة دخول الدكتور -->
+<div id="loginView" class="hide">
+  <h1>دخول الدكتور</h1>
+  <p>اكتب رقمك والرمز السري</p>
+  <label>رقم الموبايل</label>
+  <input id="dphone" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="off">
+  <label>الرمز السري</label>
+  <input id="dpin" type="password" inputmode="numeric" autocomplete="off">
+  <button id="dbtn">دخول</button>
+  <div class="msg" id="dmsg"></div>
+  <button class="sec" id="toStu">رجوع</button>
+</div>
+
+<!-- شاشة كشف الدكتور -->
+<div id="reportView" class="hide">
+  <h1 id="hello"></h1>
+  <p id="rinfo"></p>
+  <table id="tbl"></table>
+  <a class="btn" id="wa" target="_blank" rel="noopener">إرسال الكشف على واتساب</a>
+  <a class="btn gold" id="pdf" href="#">تحميل الكشف PDF</a>
+  <div class="msg" id="pmsg"></div>
+  <button class="sec" id="out">خروج</button>
+</div>
+
+</div>
+<script>
+// ضع هنا رابط Web App بعد نشر الكود
+const URL_API = "https://script.google.com/macros/s/AKfycbyzJTQa1dWhZeLS9eXCwF3GO_n7FmMeusb7bg5gVLZ67gm1eKkhh7Y8M65P7pJedf-Flw/exec";
+const $=id=>document.getElementById(id);
+const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const d=new Date();$("today").textContent=days[d.getDay()]+" "+d.toLocaleDateString("ar-EG");
+function show(v){["studentView","loginView","reportView"].forEach(x=>$(x).classList.add("hide"));$(v).classList.remove("hide")}
+async function api(o){const r=await fetch(URL_API,{method:"POST",body:JSON.stringify(o)});return r.json()}
+$("toDoc").onclick=()=>show("loginView");$("toStu").onclick=()=>show("studentView");$("out").onclick=()=>{$("dpin").value="";show("studentView")};
+
+$("btn").onclick=async()=>{
+  const year=$("year").value,name=$("name").value.trim();
+  if(!year||name.split(/\s+/).length<2){$("msg").className="msg bad";$("msg").textContent="اختر الفرقة واكتب الاسم كامل";return}
+  $("btn").disabled=true;$("msg").className="msg";$("msg").textContent="جاري التسجيل...";
+  try{const j=await api({action:"register",year,name});$("msg").className="msg "+(j.ok?"ok":"bad");$("msg").textContent=j.message;if(j.ok)$("name").value=""}
+  catch(e){$("msg").className="msg bad";$("msg").textContent="في مشكلة في الاتصال، حاول تاني"}
+  $("btn").disabled=false;
+};
+
+$("dbtn").onclick=async()=>{
+  $("dbtn").disabled=true;$("dmsg").className="msg";$("dmsg").textContent="جاري التحقق...";
+  try{
+    const j=await api({action:"report",phone:$("dphone").value.trim(),pin:$("dpin").value.trim()});
+    if(!j.ok){$("dmsg").className="msg bad";$("dmsg").textContent=j.message}
+    else{
+      $("hello").textContent="أهلاً بحضرتك يا دكتور "+j.doctor;
+      $("rinfo").textContent=j.day+" "+j.date+" - العدد: "+j.rows.length;
+      const t=$("tbl");t.innerHTML="";
+      const h=t.insertRow();["م","الاسم","الفرقة","الوقت","الحالة"].forEach(x=>{const c=document.createElement("th");c.textContent=x;h.appendChild(c)});
+      j.rows.forEach((r,i)=>{const tr=t.insertRow();[i+1,r.name,r.year,r.time,r.status].forEach(x=>{tr.insertCell().textContent=x})});
+      $("wa").href="https://wa.me/"+j.waNumber+"?text="+encodeURIComponent(j.text);
+      show("reportView");
+    }
+  }catch(e){$("dmsg").className="msg bad";$("dmsg").textContent="في مشكلة في الاتصال"}
+  $("dbtn").disabled=false;
+};
+
+// تحميل الكشف PDF: الباك اند بيولّد ملف PDF ويرجع رابط تحميله
+$("pdf").onclick=async(e)=>{
+  e.preventDefault();
+  $("pmsg").className="msg";$("pmsg").textContent="جاري تجهيز الـ PDF...";
+  try{
+    const j=await api({action:"pdf",phone:$("dphone").value.trim(),pin:$("dpin").value.trim()});
+    if(j.ok&&j.url){$("pmsg").textContent="";window.open(j.url,"_blank")}
+    else{$("pmsg").className="msg bad";$("pmsg").textContent=j.message||"مقدرتش أجهّز الـ PDF، حاول تاني"}
+  }catch(err){$("pmsg").className="msg bad";$("pmsg").textContent="في مشكلة في الاتصال، حاول تاني"}
+};
+</script>
+</body>
+</html>
