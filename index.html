@@ -10,12 +10,12 @@
 h1{margin:0 0 6px;font-size:21px;color:#f5c542;line-height:1.5}p{margin:0 0 16px;color:#bdb8d8;font-size:14px}
 label{display:block;margin:12px 0 6px;font-size:15px}
 select,input{width:100%;padding:14px;border-radius:12px;border:1px solid #4a4380;background:#16132b;color:#fff;font-size:17px}
-button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#12121c;font-size:18px;font-weight:bold;cursor:pointer}
+button,.day{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#12121c;font-size:18px;font-weight:bold;cursor:pointer}
 button.sec{background:transparent;color:#bdb8d8;border:1px solid #4a4380;font-size:15px;font-weight:normal}
 button.mini{width:auto;margin:0;padding:6px 10px;font-size:13px;background:#5a2d3d;color:#ffd0d0}
 button:disabled{opacity:.5}.msg{margin-top:12px;font-size:16px;min-height:22px}.ok{color:#7be0a0}.bad{color:#ff8a8a}.warn{color:#f5c542}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}td,th{border-bottom:1px solid #4a4380;padding:7px 3px;text-align:right}
-.hide{display:none}.row{display:flex;gap:8px}.row>*{flex:1}
+.hide{display:none!important}#sheet{position:fixed;left:0;right:0;top:0;bottom:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:9}.row{display:flex;gap:8px}.row>*{flex:1}
 a.btn{display:block;text-align:center;text-decoration:none;margin-top:12px;padding:14px;border-radius:14px;background:#f5c542;color:#12121c;font-weight:bold}
 .credit{margin-top:22px;padding-top:12px;border-top:1px solid #4a4380;text-align:center;font-size:13px;color:#bdb8d8}.credit b{color:#f5c542}.day{background:#16132b;border:1px solid #4a4380;color:#fff;font-weight:normal;text-align:right;font-size:16px}
 </style>
@@ -70,9 +70,11 @@ a.btn{display:block;text-align:center;text-decoration:none;margin-top:12px;paddi
   <div id="daysBox" class="hide">
     <label>أيام الحضور</label>
     <div id="daysList"></div>
-    <button id="termBtn">تحميل حضور الترم كله (PDF)</button>
+    <div class="row"><button id="termBtn">ترم كامل PDF</button><button id="termX" class="sec" style="margin-top:14px">Excel</button><button id="termW" class="sec" style="margin-top:14px">Word</button></div>
     <div class="msg" id="tmsg"></div>
   </div>
+  <div id="addDayBox" class="hide"><label>إضافة يوم جديد (أدمن)</label><input id="newDay" type="date"><button class="sec" id="newDayBtn">فتح اليوم وإضافة أسماء</button></div>
+  <p class="msg warn" style="font-size:13px" id="hint"></p>
   <button class="sec hide" id="admBtn">إدارة الحسابات</button>
   <button class="sec" id="docOut">خروج</button>
 </div>
@@ -80,11 +82,11 @@ a.btn{display:block;text-align:center;text-decoration:none;margin-top:12px;paddi
 <div id="dayv" class="hide">
   <h1 id="dayTitle"></h1>
   <table id="tbl"></table>
-  <label>إضافة طالب لليوم ده</label>
+  <div id="adminOnly" class="hide"><label>إضافة طالب لليوم ده</label>
   <input id="addName" placeholder="الاسم" autocomplete="off">
   <input id="addTime" type="time" style="margin-top:8px">
-  <button class="sec" id="addBtn">إضافة</button>
-  <button id="pdfBtn">إرسال / تحميل الكشف (PDF)</button>
+  <button class="sec" id="addBtn">إضافة</button></div>
+  <div class="row"><button id="pdfBtn">PDF</button><button id="xlsBtn" class="sec" style="margin-top:14px">Excel</button><button id="docBtn" class="sec" style="margin-top:14px">Word</button></div>
   <div class="msg" id="dmsg"></div>
   <button class="sec" data-go="doc">رجوع</button>
 </div>
@@ -115,7 +117,9 @@ a.btn{display:block;text-align:center;text-decoration:none;margin-top:12px;paddi
   <button class="sec" data-go="doc">رجوع</button>
 </div>
 
-<div id="dl" class="hide"><a class="btn" id="dlA">فتح / تحميل الـ PDF</a></div>
+<div id="sheet" class="hide"><div class="card" style="border-radius:24px 24px 0 0;max-width:460px"><h1 id="shT" style="font-size:18px"></h1>
+<button id="shOpen">فتح</button><button class="sec" id="shMove">تغيير التاريخ</button><button class="sec" id="shPdf">تحميل PDF</button><button class="sec" id="shX">تحميل Excel</button><button class="sec" id="shW">تحميل Word</button><button class="mini" id="shDel" style="width:100%;margin-top:14px;padding:14px;font-size:16px">حذف اليوم</button><button class="sec" id="shClose">إلغاء</button></div></div>
+<div id="dl" class="hide"><a class="btn" id="dlA">فتح / تحميل الملف</a></div>
 <div class="credit" dir="ltr">Powered by <b>Mohamed Ahmed</b></div>
 </div>
 <script>
@@ -123,7 +127,7 @@ const URL_API="https://script.google.com/macros/s/AKfycbyzJTQa1dWhZeLS9eXCwF3GO_
 const $=id=>document.getElementById(id);
 const VIEWS=["home","roles","login","sup","doc","dayv","setup","adm"];
 const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-function show(v){VIEWS.forEach(x=>$(x).classList.add("hide"));$(v).classList.remove("hide");$("dl").classList.add("hide")}
+function show(v){$("sheet").classList.add("hide");VIEWS.forEach(x=>$(x).classList.add("hide"));$(v).classList.remove("hide");$("dl").classList.add("hide")}
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
 const DEMO=URL_API==="DEMO";
 async function api(o){const t=localStorage.getItem("tk"),body=JSON.stringify(Object.assign({token:t},o));
@@ -158,7 +162,7 @@ $("loginBtn").onclick=async()=>{
   }catch(e){setMsg("lmsg","في مشكلة في الاتصال","bad")}
   $("loginBtn").disabled=false;
 };
-function enterRole(r){if(r==="supervisor"){show("sup");flush()}else{$("admBtn").classList.toggle("hide",r!=="admin");show("doc")}}
+function enterRole(r){if(r==="supervisor"){show("sup");flush()}else{const a=r==="admin";$("hello").textContent=a?"صباح الفل يا حمو":"أهلاً بحضرتك يا دكتور";$("admBtn").classList.toggle("hide",!a);$("addDayBox").classList.toggle("hide",!a);show("doc")}}
 function logout(){localStorage.removeItem("tk");localStorage.removeItem("role");show("home")}
 $("supOut").onclick=logout;$("docOut").onclick=logout;
 
@@ -192,6 +196,17 @@ async function flush(){
 window.addEventListener("online",flush);setInterval(flush,20000);
 
 // ---- الدكتور ----
+function csvOf(rows){const e=s=>'"'+String(s).replace(/"/g,'""')+'"';return "\ufeff"+rows.map(r=>r.map(e).join(",")).join("\r\n")}
+function dayCsv(j){return csvOf([["م","الاسم","الوقت","الحالة","سجّله"]].concat(j.rows.map((r,i)=>[i+1,r.name,r.time,r.status,r.by||""])))}
+function termCsv(j){return csvOf([["التاريخ","اليوم","الفرقة","الاسم","الوقت","الحالة","سجّله"]].concat(j.flat.map(r=>[r.date,r.day,r.year,r.name,r.time,r.status,r.by||""])))}
+function wordHtml(h){return '<html xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl"><head><meta charset="utf-8"></head><body dir="rtl">'+h+'</body></html>'}
+async function deliverFile(msgId,blob,name){
+  const a=$("dlA");a.href=URL.createObjectURL(blob);a.download=name;$("dl").classList.remove("hide");
+  if(DEMO){window.open(a.href,"_blank")}
+  setMsg(msgId,"الملف جاهز، لو ماتحملش دوس الزرار تحت","ok");
+  const file=new File([blob],name,{type:blob.type});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name})}catch(e){}}
+}
 function b64blob(b){const a=atob(b),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:DEMO?"text/html;charset=utf-8":"application/pdf"})}
 async function deliver(msgId,pdf,name){
   let n=5;setMsg(msgId,"جاري تجهيز الكشف... انتظر "+n+" ثواني");
@@ -209,25 +224,66 @@ $("dyear").onchange=async()=>{DY=$("dyear").value;$("daysBox").classList.toggle(
   const j=await api({action:"days",year:DY});if(j.expired)return expired();
   $("daysList").innerHTML="";
   if(!j.days.length){$("daysList").textContent="مفيش حضور متسجل لسه";return}
-  j.days.forEach(x=>{const b=document.createElement("button");b.className="day";b.textContent=x.day+" "+x.date+"  (عدد: "+x.count+")";b.onclick=()=>openDay(x);$("daysList").appendChild(b)});
+  const adm=localStorage.getItem("role")==="admin";
+  $("hint").textContent=adm?"اضغط على اليوم لفتحه. للحذف أو التغيير أو التحميل: دوس على زرار ⋮ جنبه (أو ضغطة طويلة)":"";
+  j.days.forEach(x=>{const b=document.createElement("button");b.className="day";b.textContent=x.day+" "+x.date+"  (عدد: "+x.count+")";
+    b.style.userSelect="none";b.style.webkitUserSelect="none";b.style.webkitTouchCallout="none";b.style.touchAction="manipulation";
+    let tm=null,long=false,sx=0,sy=0;
+    const st=e=>{long=false;if(!adm)return;sx=e.clientX;sy=e.clientY;clearTimeout(tm);tm=setTimeout(()=>{long=true;if(navigator.vibrate)navigator.vibrate(40);openSheet(x)},500)};
+    const en=()=>clearTimeout(tm);
+    b.addEventListener("pointerdown",st);b.addEventListener("pointerup",en);b.addEventListener("pointercancel",en);b.addEventListener("pointerleave",en);
+    b.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-sx)>25||Math.abs(e.clientY-sy)>25)en()});
+    b.addEventListener("contextmenu",e=>{e.preventDefault();if(adm&&!long){long=true;openSheet(x)}});
+    b.onclick=()=>{if(long){long=false;return}openDay(x)};
+    if(adm){const w=document.createElement("div");w.style.cssText="display:flex;gap:6px;margin-top:8px";b.style.margin="0";b.style.flex="1";
+      const m=document.createElement("button");m.textContent="⋮";m.style.cssText="width:56px;margin:0;padding:12px;background:#3a3566;color:#fff;font-size:20px";m.onclick=()=>openSheet(x);
+      w.appendChild(b);w.appendChild(m);$("daysList").appendChild(w);return}
+    $("daysList").appendChild(b)});
 };
-async function openDay(x){$("delDay").classList.toggle("hide",localStorage.getItem("role")!=="admin");DD=x.date;show("dayv");$("dayTitle").textContent=x.day+" "+x.date+" - الفرقة "+DY;setMsg("dmsg","");await loadDay()}
+async function openDay(x){const adm=localStorage.getItem("role")==="admin";$("delDay").classList.toggle("hide",!adm);$("adminOnly").classList.toggle("hide",!adm);DD=x.date;show("dayv");$("dayTitle").textContent=x.day+" "+x.date+" - الفرقة "+DY;setMsg("dmsg","");await loadDay()}
 let CUR=null;
 async function loadDay(){
   const j=await api({action:"day",year:DY,date:DD});if(j.expired)return expired();CUR=j;
   const t=$("tbl");t.innerHTML="";const h=t.insertRow();["م","الاسم","الوقت","الحالة","سجّله",""].forEach(x=>{const c=document.createElement("th");c.textContent=x;h.appendChild(c)});
   j.rows.forEach((r,i)=>{const tr=t.insertRow();[i+1,r.name,r.time,r.status,r.by||"-"].forEach(x=>tr.insertCell().textContent=x);
-    const c=tr.insertCell(),b=document.createElement("button");b.className="mini";b.textContent="حذف";
-    b.onclick=async()=>{if(!confirm("حذف "+r.name+" من اليوم ده؟"))return;await api({action:"del",year:DY,date:DD,name:r.name});loadDay()};c.appendChild(b)});
+    const c=tr.insertCell();if(localStorage.getItem("role")!=="admin")return;
+    const e=document.createElement("button");e.className="mini";e.style.background="#3a3566";e.style.color="#fff";e.textContent="تعديل";
+    e.onclick=async()=>{const nn=prompt("الاسم:",r.name);if(nn===null)return;const nt=prompt("وقت الحضور (24 ساعة مثل 10:40 أو 13:15):",r.t24);if(nt===null)return;
+      const j2=await api({action:"edit",year:DY,date:DD,name:r.name,newName:nn,newTime:nt.trim()});if(j2.expired)return expired();setMsg("dmsg",j2.ok?"تم التعديل":(j2.message||"حصل خطأ"),j2.ok?"ok":"bad");loadDay()};
+    const b=document.createElement("button");b.className="mini";b.style.marginInlineStart="4px";b.textContent="حذف";
+    b.onclick=async()=>{if(!confirm("حذف "+r.name+" من اليوم ده؟"))return;await api({action:"del",year:DY,date:DD,name:r.name});loadDay()};c.appendChild(e);c.appendChild(b)});
 }
 $("delDay").onclick=async()=>{if(!confirm("تمسح كل حضور اليوم ده؟"))return;await api({action:"delDay",year:DY,date:DD});show("doc");$("dyear").onchange()};
 $("addBtn").onclick=async()=>{const n=$("addName").value.trim();if(!n)return;
   const j=await api({action:"add",year:DY,date:DD,name:n,time:$("addTime").value||"09:00"});
   if(j.ok){$("addName").value="";setMsg("dmsg","تمت الإضافة","ok");loadDay()}else setMsg("dmsg",j.message||"حصل خطأ","bad")};
+async function dayFile(kind,year,date){const j=await api({action:"day",year,date});if(j.expired){expired();return null}
+  const base="كشف-"+date+"-"+year;
+  if(kind==="pdf")return{blob:b64blob(j.pdf),name:j.pdfName};
+  if(kind==="xls")return{blob:new Blob([dayCsv(j)],{type:"text/csv;charset=utf-8"}),name:base+".csv"};
+  return{blob:new Blob([wordHtml(j.html)],{type:"application/msword"}),name:base+".doc"}}
 $("pdfBtn").onclick=async()=>{$("pdfBtn").disabled=true;await loadDay();if(CUR)await deliver("dmsg",CUR.pdf,CUR.pdfName);$("pdfBtn").disabled=false};
+$("xlsBtn").onclick=async()=>{setMsg("dmsg","جاري التجهيز...");const f=await dayFile("xls",DY,DD);if(f)await deliverFile("dmsg",f.blob,f.name)};
+$("docBtn").onclick=async()=>{setMsg("dmsg","جاري التجهيز...");const f=await dayFile("doc",DY,DD);if(f)await deliverFile("dmsg",f.blob,f.name)};
 $("termBtn").onclick=async()=>{$("termBtn").disabled=true;setMsg("tmsg","جاري التجهيز...");
   const j=await api({action:"all",year:DY});if(j.expired){$("termBtn").disabled=false;return expired()}
   await deliver("tmsg",j.pdf,j.pdfName);$("termBtn").disabled=false};
+$("termX").onclick=async()=>{setMsg("tmsg","جاري التجهيز...");const j=await api({action:"all",year:DY});if(j.expired)return expired();await deliverFile("tmsg",new Blob([termCsv(j)],{type:"text/csv;charset=utf-8"}),"حضور-الترم-"+DY+".csv")};
+$("termW").onclick=async()=>{setMsg("tmsg","جاري التجهيز...");const j=await api({action:"all",year:DY});if(j.expired)return expired();await deliverFile("tmsg",new Blob([wordHtml(j.html)],{type:"application/msword"}),"حضور-الترم-"+DY+".doc")};
+// تحديد يوم (ضغطة طويلة)
+let SEL=null;
+function openSheet(x){SEL=x;$("shT").textContent="تم التحديد: "+x.day+" "+x.date;$("sheet").classList.remove("hide")}
+$("shClose").onclick=()=>$("sheet").classList.add("hide");
+$("shOpen").onclick=()=>{$("sheet").classList.add("hide");openDay(SEL)};
+$("shDel").onclick=async()=>{if(!confirm("تمسح كل حضور "+SEL.date+" ؟"))return;const j=await api({action:"delDay",year:DY,date:SEL.date});$("sheet").classList.add("hide");if(j.expired)return expired();$("dyear").onchange()};
+$("shMove").onclick=async()=>{const nd=prompt("التاريخ الجديد (سنة-شهر-يوم مثل 2026-12-01):",SEL.date);if(!nd)return;
+  const j=await api({action:"moveDay",year:DY,date:SEL.date,newDate:nd.trim()});if(j.expired)return expired();$("sheet").classList.add("hide");if(!j.ok)alert(j.message||"حصل خطأ");$("dyear").onchange()};
+async function shDl(kind){setMsg("tmsg","جاري التجهيز...");$("sheet").classList.add("hide");const f=await dayFile(kind,DY,SEL.date);if(!f)return;
+  if(kind==="pdf"){await deliverBlobPdf("tmsg",f)}else await deliverFile("tmsg",f.blob,f.name)}
+async function deliverBlobPdf(m,f){await deliverFile(m,f.blob,f.name)}
+$("shPdf").onclick=()=>shDl("pdf");$("shX").onclick=()=>shDl("xls");$("shW").onclick=()=>shDl("doc");
+$("newDayBtn").onclick=()=>{const v=$("newDay").value,y=$("dyear").value;if(!y){alert("اختار الفرقة الأول");return}if(!v){alert("اختار التاريخ");return}
+  const dt=new Date(v+"T12:00:00");openDay({date:v,day:days[dt.getDay()],count:0})};
 
 // ---- إعداد الأدمن وإدارة الحسابات ----
 $("sbtn").onclick=async()=>{const j=await api({action:"setupAdmin",username:$("su").value,password:$("sp").value});
