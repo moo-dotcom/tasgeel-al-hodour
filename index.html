@@ -2,139 +2,202 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d1f">
 <title>تسجيل الحضور - مؤسسة مصر المستقبل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap&subset=arabic" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#12121c;color:#f2f0ea;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-.card{width:100%;max-width:460px;background:#24203f;border:2px solid #7657d6;border-radius:24px;padding:24px}
-h1{margin:0 0 6px;font-size:21px;color:#f5c542;line-height:1.5}p{margin:0 0 16px;color:#bdb8d8;font-size:14px}
-label{display:block;margin:12px 0 6px;font-size:15px}
-select,input{width:100%;padding:14px;border-radius:12px;border:1px solid #4a4380;background:#16132b;color:#fff;font-size:17px}
-button,.day{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#12121c;font-size:18px;font-weight:bold;cursor:pointer}
-button.sec{background:transparent;color:#bdb8d8;border:1px solid #4a4380;font-size:15px;font-weight:normal}
-button.mini{width:auto;margin:0;padding:6px 10px;font-size:13px;background:#5a2d3d;color:#ffd0d0}
-button:disabled{opacity:.5}.msg{margin-top:12px;font-size:16px;min-height:22px}.ok{color:#7be0a0}.bad{color:#ff8a8a}.warn{color:#f5c542}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}td,th{border-bottom:1px solid #4a4380;padding:7px 3px;text-align:right}
-.hide{display:none!important}#sheet{position:fixed;left:0;right:0;top:0;bottom:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:9}.row{display:flex;gap:8px}.row>*{flex:1}
-a.btn{display:block;text-align:center;text-decoration:none;margin-top:12px;padding:14px;border-radius:14px;background:#f5c542;color:#12121c;font-weight:bold}
-.credit{margin-top:22px;padding-top:12px;border-top:1px solid #4a4380;text-align:center;font-size:13px;color:#bdb8d8}.credit b{color:#f5c542}.day{background:#16132b;border:1px solid #4a4380;color:#fff;font-weight:normal;text-align:right;font-size:16px}
+:root{--bg:#0b0d1f;--g:#14c47d;--g2:#0e9f66;--c:#22d3ee;--p:#a855f7;--t:#f1f5f9;--m:#94a3b8;--r:#f97360}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100vh}
+body{font-family:Cairo,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--t);display:flex;justify-content:center;padding:18px 18px 28px;position:relative;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none}
+body:before{width:300px;height:300px;background:#7c3aed55;top:-90px;right:-90px}
+body:after{width:300px;height:300px;background:#0ea5a055;bottom:-110px;left:-90px}
+#app{position:relative;z-index:1;width:100%;max-width:430px;display:flex;flex-direction:column;min-height:calc(100vh - 46px)}
+.view{flex:1;display:flex;flex-direction:column}
+.hide{display:none!important}
+#home:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#f59e0b66;filter:blur(60px);top:32%;right:-40px;z-index:-1}#home{position:relative}
+.grow{flex:1}
+h1{margin:0 0 6px;font-size:28px;font-weight:800;color:var(--c);line-height:1.4}
+h2{margin:0;font-size:18px;font-weight:700}
+p.sub{margin:0 0 14px;color:var(--m);font-size:14px}
+label{display:block;margin:14px 0 7px;font-size:15px;font-weight:700}
+.glass{background:linear-gradient(145deg,#ffffff1f,#ffffff0a);border:1.5px solid #ffffff30;border-radius:22px;padding:22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 40px #0006}
+.badge{align-self:flex-start;background:var(--g);color:#06231a;font-weight:800;padding:5px 14px;border-radius:10px;font-size:15px;margin-bottom:-14px;position:relative;z-index:2;margin-right:6px}
+.field,input,select{width:100%;font-family:inherit;font-size:16px;color:var(--t);background:#0f1330cc;border:1.5px solid #22d3ee88;border-radius:14px;padding:13px 14px;outline:none;box-shadow:0 0 14px #22d3ee22}
+input:focus,.field:focus{border-color:var(--c);box-shadow:0 0 18px #22d3ee55}
+.field{display:flex;align-items:center;justify-content:space-between;cursor:pointer;border-color:#14c47d99;box-shadow:0 0 16px #14c47d33;text-align:right}
+.field.ph span{color:var(--m)}
+.inwrap{position:relative}.inwrap svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);opacity:.7}.inwrap input{padding-right:42px}
+button{font-family:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:16px;font-size:18px;font-weight:800;color:#04231a;background:linear-gradient(180deg,#22e395,var(--g2));box-shadow:0 0 24px #14c47d77,inset 0 1px 0 #fff6}
+.btn:disabled{opacity:.55}
+.btn.sec{background:transparent;color:var(--c);border:1.5px solid #22d3ee88;box-shadow:none;font-weight:700;font-size:16px}
+.btn.pur{background:transparent;color:#d8b4fe;border:1.5px solid #a855f788;box-shadow:0 0 14px #a855f722;font-weight:700;font-size:16px}
+.btn.red{background:transparent;color:var(--r);border:1.5px solid #f9736088;box-shadow:none;font-weight:700;font-size:17px}
+.btn.mini{display:inline-block;width:auto;margin:0;padding:6px 12px;font-size:13px;border-radius:10px}
+.msg{margin-top:12px;min-height:22px;font-size:15px;font-weight:700}.ok{color:#4ade80}.bad{color:#ff8a80}.warn{color:#fbbf24}
+.role{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;margin-top:18px;padding:22px;font-size:24px;font-weight:800;color:var(--t);border-radius:20px;background:linear-gradient(135deg,#14c47d44,#1e1b4b99);border:1.5px solid #14c47d;box-shadow:0 0 22px #14c47d44}
+.role.doc{background:linear-gradient(135deg,#22d3ee33,#312e8199);border-color:#38bdf8;box-shadow:0 0 22px #38bdf844}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}td,th{border-bottom:1px solid #ffffff22;padding:8px 3px;text-align:right}th{color:var(--c)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.link{background:none;border:0;color:var(--c);font-size:14px;margin-top:14px;padding:6px;text-decoration:underline}
+.credit{margin-top:22px;text-align:center;font-size:13px;color:#cbd5e1}.credit b{color:var(--g)}
+.ov{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:430px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#2a2d4a,#1a1c36);border:1px solid #ffffff22;border-radius:26px 26px 0 0;padding:14px 20px 24px}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:#ffffff44;margin:0 auto 14px}
+.sheet h2{text-align:center;margin-bottom:6px}
+.opt{display:flex;align-items:center;gap:14px;justify-content:flex-start;width:100%;background:none;border:0;border-top:1px solid #ffffff22;color:var(--t);font-size:18px;padding:16px 4px;text-align:right}
+.opt.sel{color:#4ade80}.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--c)}.opt.sel .dot{background:radial-gradient(#4ade80 45%,transparent 50%);border-color:#4ade80;box-shadow:0 0 12px #4ade80aa}
+.day{display:flex;gap:8px;margin-top:10px}.day .btn{margin:0;text-align:right;font-size:16px}
+.acct{margin-top:12px;padding:16px}.acct b{color:var(--c)}
+a.wa{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px 16px;border-radius:14px;background:#25d366;color:#04200f;font-weight:800;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="card">
+<div id="app">
 
-<div id="home">
-  <h1 id="title">أهلاً بكم في تسجيل حضور مؤسسة مصر المستقبل</h1>
-  <button id="enter">دخول</button>
-  <div class="msg warn" id="qinfoHome"></div>
+<div id="home" class="view">
+  <div class="grow"></div>
+  <div class="badge">تسجيل الحضور</div>
+  <div class="glass" style="text-align:center">
+    <h1 id="title" style="color:#fff;font-size:34px;margin:6px 0 18px">مؤسسة مصر المستقبل</h1>
+    <button class="btn" id="enter">دخول</button>
+  </div>
+  <p style="text-align:center;color:var(--c);margin:16px 0 0;font-size:15px">تسجيل دخول مشرف أو دكتور</p>
+  <div class="grow"></div>
 </div>
 
-<div id="roles" class="hide">
+<div id="roles" class="view hide">
+  <div class="grow"></div>
   <h1>الدخول كـ</h1>
-  <button id="rSup">مشرف</button>
-  <button id="rDoc">دكتور</button>
-  <button class="sec" data-go="home">رجوع</button>
+  <button class="role" id="rSup"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 9l2 2 4-4"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>مشرف</button>
+  <button class="role doc" id="rDoc"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg>دكتور</button>
+  <div class="grow"></div>
+  <button class="btn sec" data-go="home">رجوع</button>
 </div>
 
-<div id="login" class="hide">
-  <h1 id="loginTitle"></h1>
-  <div id="inviteBox" class="hide"><label>كود الدعوة</label><input id="invite" autocomplete="off"></div>
-  <label>اليوزر</label><input id="user" autocomplete="username" autocapitalize="off">
-  <label>الباسورد</label><input id="pass" type="password" autocomplete="current-password">
-  <button id="loginBtn">دخول</button>
-  <button class="sec hide" id="toggleSign">أول مرة؟ أنشئ حساب</button>
-  <div class="msg" id="lmsg"></div>
-  <button class="sec" data-go="roles">رجوع</button>
+<div id="login" class="view hide">
+  <h1 id="loginTitle" style="margin-top:24px"></h1>
+  <div class="glass" style="margin-top:10px">
+    <div id="inviteBox" class="hide"><label style="margin-top:0">كود الدعوة</label><input id="invite" autocomplete="off"></div>
+    <label style="margin-top:0">اليوزر</label><input id="user" autocomplete="username" autocapitalize="off">
+    <label>الباسورد</label><input id="pass" type="password" autocomplete="current-password">
+    <button class="btn" id="loginBtn">دخول</button>
+    <button class="btn sec hide" id="toggleSign">أول مرة؟ أنشئ حساب</button>
+    <div class="msg" id="lmsg"></div>
+    <button class="link hide" id="forgot">نسيت كلمة السر؟</button>
+    <div id="forgotBox" class="hide" style="margin-top:6px"><div class="warn" style="font-weight:700">تواصل مع الأدمن</div>
+      <a class="wa" id="waLink" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#04200f"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5.1-1.3A10 10 0 1012 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>واتساب الأدمن</a></div>
+  </div>
+  <div class="grow"></div>
+  <button class="btn sec" data-go="roles">رجوع</button>
 </div>
 
-<div id="sup" class="hide">
-  <h1>تسجيل الحضور</h1>
-  <p id="today"></p>
+<div id="sup" class="view hide">
+  <h1 style="margin-top:26px;font-size:30px">تسجيل الحضور</h1>
+  <p class="sub" id="today"></p>
   <label>الفرقة</label>
-  <select id="year"><option value="">اختر</option><option>الثالثة</option><option>الرابعة</option></select>
+  <button class="field ph" id="yearBtn" type="button"><span id="yearTxt">اختر</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
   <div id="nameBox" class="hide">
     <label>اسم الطالب</label>
-    <input id="name" list="names" autocomplete="off" placeholder="اكتب الاسم">
+    <div class="inwrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><input id="name" list="names" autocomplete="off" placeholder="اكتب الاسم"></div>
     <datalist id="names"></datalist>
-    <button id="send">إرسال</button>
+    <button class="btn" id="send">إرسال</button>
+    <button class="btn pur" id="todayPdf">حفظ PDF لكشف النهارده</button>
   </div>
   <div class="msg" id="smsg"></div>
-  <div class="msg warn" id="qinfo"></div>
-  <button class="sec" id="supOut">خروج</button>
+  <div class="grow"></div>
+  <button class="btn red" id="supOut">خروج</button>
 </div>
 
-<div id="doc" class="hide">
-  <h1 id="hello">أهلاً بحضرتك يا دكتور</h1>
+<div id="doc" class="view hide">
+  <h1 id="hello" style="margin-top:26px;font-size:26px">أهلاً بحضرتك يا دكتور</h1>
   <label>الفرقة</label>
-  <select id="dyear"><option value="">اختر</option><option>الثالثة</option><option>الرابعة</option></select>
+  <button class="field ph" id="dyearBtn" type="button"><span id="dyearTxt">اختر</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
   <div id="daysBox" class="hide">
     <label>أيام الحضور</label>
     <div id="daysList"></div>
-    <div class="row"><button id="termBtn">ترم كامل PDF</button><button id="termX" class="sec" style="margin-top:14px">Excel</button><button id="termW" class="sec" style="margin-top:14px">Word</button></div>
+    <div class="row" style="margin-top:12px"><button id="termBtn" class="btn" style="font-size:15px">ترم كامل PDF</button><button id="termX" class="btn sec" style="font-size:15px">Excel</button><button id="termW" class="btn sec" style="font-size:15px">Word</button></div>
     <div class="msg" id="tmsg"></div>
   </div>
-  <div id="addDayBox" class="hide"><label>إضافة يوم جديد (أدمن)</label><input id="newDay" type="date"><button class="sec" id="newDayBtn">فتح اليوم وإضافة أسماء</button></div>
-  <p class="msg warn" style="font-size:13px" id="hint"></p>
-  <button class="sec hide" id="admBtn">إدارة الحسابات</button>
-  <button class="sec" id="docOut">خروج</button>
+  <div id="addDayBox" class="hide"><label>إضافة يوم جديد (أدمن)</label><input id="newDay" type="date"><button class="btn sec" id="newDayBtn">فتح اليوم وإضافة أسماء</button></div>
+  <div class="grow"></div>
+  <button class="btn sec hide" id="admBtn">إدارة الحسابات</button>
+  <button class="btn red" id="docOut">خروج</button>
 </div>
 
-<div id="dayv" class="hide">
-  <h1 id="dayTitle"></h1>
-  <table id="tbl"></table>
+<div id="dayv" class="view hide">
+  <h1 id="dayTitle" style="font-size:20px;margin-top:20px"></h1>
+  <div class="glass" style="padding:10px"><table id="tbl"></table></div>
   <div id="adminOnly" class="hide"><label>إضافة طالب لليوم ده</label>
   <input id="addName" placeholder="الاسم" autocomplete="off">
   <input id="addTime" type="time" style="margin-top:8px">
-  <button class="sec" id="addBtn">إضافة</button></div>
-  <div class="row"><button id="pdfBtn">PDF</button><button id="xlsBtn" class="sec" style="margin-top:14px">Excel</button><button id="docBtn" class="sec" style="margin-top:14px">Word</button></div>
+  <button class="btn sec" id="addBtn">إضافة</button></div>
+  <div class="row" style="margin-top:6px"><button id="pdfBtn" class="btn" style="font-size:15px">PDF</button><button id="xlsBtn" class="btn sec" style="font-size:15px">Excel</button><button id="docBtn" class="btn sec" style="font-size:15px">Word</button></div>
   <div class="msg" id="dmsg"></div>
-  <button class="sec" data-go="doc">رجوع</button>
+  <div class="grow"></div>
+  <button class="btn sec" id="dayBack">رجوع</button>
 </div>
 
-<div id="setup" class="hide">
-  <h1>إعداد أول مرة: حساب الأدمن</h1>
-  <p>اكتب اليوزر والباسورد بتوعك. الصفحة دي بتظهر مرة واحدة بس.</p>
+<div id="setup" class="view hide">
+  <h1 style="margin-top:26px;font-size:24px">إعداد أول مرة: حساب الأدمن</h1>
+  <p class="sub">اكتب اليوزر والباسورد بتوعك. الصفحة دي بتظهر مرة واحدة بس.</p>
   <label>اليوزر</label><input id="su" autocapitalize="off">
   <label>الباسورد (6 حروف على الأقل)</label><input id="sp" type="password">
-  <button id="sbtn">إنشاء الحساب</button>
+  <button class="btn" id="sbtn">إنشاء الحساب</button>
   <div class="msg" id="smsg2"></div>
 </div>
 
-<div id="adm" class="hide">
-  <h1>إدارة الحسابات</h1>
-  <p id="ainfo"></p>
-  <label>يوزر المشرف</label><input id="au" autocapitalize="off">
-  <label>باسورد المشرف</label><input id="ap" type="text" autocomplete="off">
-  <button id="asup">حفظ حساب المشرف</button>
-  <label>يوزر الدكتور</label><input id="adu" autocapitalize="off">
-  <label>باسورد الدكتور</label><input id="adp" type="text" autocomplete="off">
-  <button id="asdoc">حفظ حساب الدكتور (بيغير القديم)</button>
+<div id="adm" class="view hide">
+  <h1 style="margin-top:22px;font-size:24px">إدارة الحسابات</h1>
+  <div class="glass acct" id="accSup"></div>
+  <div class="glass acct" id="accDoc"></div>
   <label>كود دعوة الدكتور</label><input id="ac" autocomplete="off">
-  <button id="ainv">حفظ الكود</button>
-  <button class="sec" id="adoc">مسح حساب الدكتور (يعمل حساب جديد)</button>
+  <button class="btn sec" id="ainv">حفظ الكود</button>
   <div class="msg" id="amsg"></div>
-  <button class="sec hide" id="delDay">حذف اليوم كله (أدمن)</button>
-  <button class="sec" data-go="doc">رجوع</button>
+  <div class="grow"></div>
+  <button class="btn sec" id="admBack">رجوع</button>
 </div>
 
-<div id="sheet" class="hide"><div class="card" style="border-radius:24px 24px 0 0;max-width:460px"><h1 id="shT" style="font-size:18px"></h1>
-<button id="shOpen">فتح</button><button class="sec" id="shMove">تغيير التاريخ</button><button class="sec" id="shPdf">تحميل PDF</button><button class="sec" id="shX">تحميل Excel</button><button class="sec" id="shW">تحميل Word</button><button class="mini" id="shDel" style="width:100%;margin-top:14px;padding:14px;font-size:16px">حذف اليوم</button><button class="sec" id="shClose">إلغاء</button></div></div>
-<div id="dl" class="hide"><a class="btn" id="dlA">فتح / تحميل الملف</a></div>
 <div class="credit" dir="ltr">Powered by <b>Mohamed Ahmed</b></div>
 </div>
+
+<div id="ov" class="ov hide"><div class="sheet" id="sheet"></div></div>
+<div id="dl" class="ov hide" style="align-items:center"><div class="glass" style="width:86%;max-width:360px;text-align:center"><h2>الملف جاهز</h2><a class="btn" id="dlA" style="text-decoration:none">فتح / تحميل الملف</a><button class="btn sec" id="dlX">إغلاق</button></div></div>
+
 <script>
 const URL_API="https://script.google.com/macros/s/AKfycbyzJTQa1dWhZeLS9eXCwF3GO_n7FmMeusb7bg5gVLZ67gm1eKkhh7Y8M65P7pJedf-Flw/exec";
+const ADMIN_WA="201028381565";
 const $=id=>document.getElementById(id);
 const VIEWS=["home","roles","login","sup","doc","dayv","setup","adm"];
-const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-function show(v){$("sheet").classList.add("hide");VIEWS.forEach(x=>$(x).classList.add("hide"));$(v).classList.remove("hide");$("dl").classList.add("hide")}
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+let TK="",RL="",KEEP=0;           // الجلسة في الذاكرة بس: تتمسح لما التطبيق يطلع من الخلفية
+function show(v){closeSheet();VIEWS.forEach(x=>$(x).classList.add("hide"));$(v).classList.remove("hide");window.scrollTo(0,0)}
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
-const DEMO=URL_API==="DEMO";
-async function api(o){const t=localStorage.getItem("tk"),body=JSON.stringify(Object.assign({token:t},o));
-  if(DEMO){await new Promise(r=>setTimeout(r,150));return JSON.parse(doPost({postData:{contents:body}}).s)}
-  const r=await fetch(URL_API,{method:"POST",body});return r.json()}
+async function api(o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||25000);
+  try{const r=await fetch(URL_API,{method:"POST",body:JSON.stringify(Object.assign({token:TK},o)),signal:c.signal,redirect:"follow"});return await r.json()}finally{clearTimeout(t)}}
 function setMsg(id,t,c){$(id).className="msg "+(c||"");$(id).textContent=t}
-const d0=new Date();$("today").textContent=days[d0.getDay()]+" "+d0.toLocaleDateString("ar-EG");
+$("today").textContent=new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+// ---- نافذة سفلية ----
+function openSheet(build){const s=$("sheet");s.innerHTML="";const g=document.createElement("div");g.className="grab";s.appendChild(g);build(s);$("ov").classList.remove("hide")}
+function closeSheet(){$("ov").classList.add("hide")}
+$("ov").onclick=e=>{if(e.target===$("ov"))closeSheet()};
+function sheetBtn(s,txt,cls,fn){const b=document.createElement("button");b.textContent=txt;b.className="btn "+(cls==="main"?"":(cls||"sec"));b.onclick=fn;s.appendChild(b);return b}
+function pickYear(cur,cb){openSheet(s=>{const h=document.createElement("h2");h.textContent="اختر الفرقة";s.appendChild(h);
+  [["","اختر"],["الثالثة","الثالثة"],["الرابعة","الرابعة"]].forEach(([v,t])=>{const b=document.createElement("button");b.className="opt"+(v===cur?" sel":"");
+    const sp=document.createElement("span");sp.textContent=t;const d=document.createElement("i");d.className="dot";b.appendChild(d);b.appendChild(sp);b.onclick=()=>{closeSheet();cb(v)};s.appendChild(b)})})}
+function form(title,fields,okTxt,cb){openSheet(s=>{const h=document.createElement("h2");h.textContent=title;s.appendChild(h);const ins={};
+  fields.forEach(f=>{const l=document.createElement("label");l.textContent=f.l;s.appendChild(l);const i=document.createElement("input");i.type=f.t||"text";i.value=f.v||"";if(f.p)i.placeholder=f.p;i.autocomplete="off";s.appendChild(i);ins[f.k]=i});
+  const m=document.createElement("div");m.className="msg";s.appendChild(m);
+  const ok=sheetBtn(s,okTxt,"main",async()=>{const v={};for(const k in ins)v[k]=ins[k].value;ok.disabled=true;m.className="msg warn";m.textContent="جاري الحفظ...";
+    let r;try{r=await cb(v)}catch(e){r="في مشكلة في الاتصال"}
+    if(r){m.className="msg bad";m.textContent=r;ok.disabled=false}else closeSheet()});
+  sheetBtn(s,"إلغاء","sec",closeSheet)})}
+function ask(txt,okTxt,cb){openSheet(s=>{const h=document.createElement("h2");h.textContent=txt;h.style.margin="6px 0 10px";s.appendChild(h);sheetBtn(s,okTxt,"red",()=>{closeSheet();cb()});sheetBtn(s,"إلغاء","sec",closeSheet)})}
 
 // ---- دخول ----
 let ROLE="",SIGN=false,tap=0;
@@ -142,14 +205,18 @@ $("title").onclick=()=>{if(++tap>=5){tap=0;openLogin("admin")}};
 $("enter").onclick=()=>show("roles");
 $("rSup").onclick=()=>openLogin("supervisor");
 $("rDoc").onclick=()=>openLogin("doctor");
-function openLogin(r){ROLE=r;SIGN=false;$("user").value="";$("pass").value="";setMsg("lmsg","");
+function openLogin(r){ROLE=r;SIGN=false;$("user").value="";$("pass").value="";setMsg("lmsg","");$("forgotBox").classList.add("hide");
+  const who=r==="supervisor"?"المشرف":"الدكتور";
   $("loginTitle").textContent=r==="supervisor"?"دخول المشرف":r==="doctor"?"دخول الدكتور":"دخول الأدمن";
-  $("toggleSign").classList.toggle("hide",r!=="doctor");applySign();show("login")}
+  $("toggleSign").classList.toggle("hide",r!=="doctor");$("forgot").classList.toggle("hide",r==="admin");
+  $("waLink").href="https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent("السلام عليكم، أنا "+who+" في موقع تسجيل الحضور (مؤسسة مصر المستقبل) ونسيت كلمة السر. ممكن تغيرلي الباسورد؟");
+  applySign();show("login")}
+$("forgot").onclick=()=>$("forgotBox").classList.toggle("hide");
 function applySign(){$("inviteBox").classList.toggle("hide",!SIGN);$("loginBtn").textContent=SIGN?"إنشاء الحساب":"دخول";
   $("toggleSign").textContent=SIGN?"عندي حساب":"أول مرة؟ أنشئ حساب"}
 $("toggleSign").onclick=()=>{SIGN=!SIGN;applySign()};
 $("loginBtn").onclick=async()=>{
-  $("loginBtn").disabled=true;setMsg("lmsg","جاري التحقق...");
+  $("loginBtn").disabled=true;setMsg("lmsg","جاري التحقق...","warn");
   try{
     if(SIGN){
       const j=await api({action:"signupDoctor",invite:$("invite").value,username:$("user").value,password:$("pass").value});
@@ -157,147 +224,142 @@ $("loginBtn").onclick=async()=>{
     }else{
       const j=await api({action:"login",role:ROLE,username:$("user").value,password:$("pass").value});
       if(!j.ok){setMsg("lmsg",j.message,"bad")}
-      else{localStorage.setItem("tk",j.token);localStorage.setItem("role",j.role);$("pass").value="";enterRole(j.role)}
+      else{TK=j.token;RL=j.role;$("pass").value="";enterRole(j.role)}
     }
   }catch(e){setMsg("lmsg","في مشكلة في الاتصال","bad")}
   $("loginBtn").disabled=false;
 };
-function enterRole(r){if(r==="supervisor"){show("sup");flush()}else{const a=r==="admin";$("hello").textContent=a?"صباح الفل يا حمو":"أهلاً بحضرتك يا دكتور";$("admBtn").classList.toggle("hide",!a);$("addDayBox").classList.toggle("hide",!a);show("doc")}}
-function logout(){localStorage.removeItem("tk");localStorage.removeItem("role");show("home")}
-$("supOut").onclick=logout;$("docOut").onclick=logout;
+function resetAll(){TK="";RL="";YEAR="";DY="";DD="";$("name").value="";setMsg("smsg","");setMsg("dmsg","");setMsg("tmsg","");
+  $("yearTxt").textContent="اختر";$("yearBtn").classList.add("ph");$("nameBox").classList.add("hide");
+  $("dyearTxt").textContent="اختر";$("dyearBtn").classList.add("ph");$("daysBox").classList.add("hide");$("dl").classList.add("hide");show("home")}
+function enterRole(r){if(r==="supervisor"){show("sup")}else{const a=r==="admin";$("hello").textContent=a?"صباح الفل يا حمو":"أهلاً بحضرتك يا دكتور";$("admBtn").classList.toggle("hide",!a);$("addDayBox").classList.toggle("hide",!a);show("doc")}}
+$("supOut").onclick=resetAll;$("docOut").onclick=resetAll;
+// أول ما التطبيق يروح الخلفية: الجلسة تتقفل ويرجع للبداية (إلا وقت مشاركة/تحميل ملف)
+function leaving(){if(TK&&Date.now()>KEEP)resetAll()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")leaving()});
+window.addEventListener("pagehide",leaving);
+function keep(ms){KEEP=Date.now()+ms}
+function expired(){resetAll();alert("انتهت الجلسة، ادخل تاني")}
 
-// ---- المشرف: تسجيل + أوفلاين ----
-const Q=()=>JSON.parse(localStorage.getItem("q")||"[]");
-const saveQ=q=>{localStorage.setItem("q",JSON.stringify(q));qui()};
-function qui(){const n=Q().length;const t=n?("في الانتظار للرفع: "+n+" (هتترفع لوحدها لما النت يرجع)"):"";$("qinfo").textContent=t;$("qinfoHome").textContent=t}
-qui();
-$("year").onchange=async()=>{const y=$("year").value;$("nameBox").classList.toggle("hide",!y);if(!y)return;
+// ---- المشرف: تسجيل مع تأكيد الحفظ في الشيت ----
+let YEAR="",NAMES=[];
+$("yearBtn").onclick=()=>pickYear(YEAR,async y=>{YEAR=y;$("yearTxt").textContent=y||"اختر";$("yearBtn").classList.toggle("ph",!y);$("nameBox").classList.toggle("hide",!y);setMsg("smsg","");if(!y)return;
   const c=localStorage.getItem("n_"+y);if(c)fill(JSON.parse(c));
-  try{const j=await api({action:"names",year:y});if(j.ok){localStorage.setItem("n_"+y,JSON.stringify(j.names));fill(j.names)}}catch(e){}};
-function fill(a){$("names").innerHTML="";a.forEach(n=>{const o=document.createElement("option");o.value=n;$("names").appendChild(o)})}
-$("send").onclick=()=>{
-  const year=$("year").value,name=$("name").value.trim().replace(/\s+/g," ");
+  try{const j=await api({action:"names",year:y});if(j.expired)return expired();if(j.ok){localStorage.setItem("n_"+y,JSON.stringify(j.names));fill(j.names)}}catch(e){}});
+function fill(a){NAMES=a;const dl=$("names");dl.innerHTML="";a.forEach(n=>{const o=document.createElement("option");o.value=n;dl.appendChild(o)})}
+$("send").onclick=async()=>{
+  const year=YEAR,name=$("name").value.trim().replace(/\s+/g," ");
   if(!year||name.split(" ").length<2){setMsg("smsg","اختر الفرقة واكتب الاسم كامل","bad");return}
-  const q=Q();q.push({year,name,ts:Date.now()});saveQ(q);
-  $("name").value="";setMsg("smsg","تم تسجيل: "+name,"ok");flush();
-};
-let busy=false;
-async function flush(){
-  if(busy||!localStorage.getItem("tk"))return;const q=Q();if(!q.length)return;busy=true;
+  const b=$("send"),pb=$("todayPdf");b.disabled=true;pb.disabled=true;$("name").disabled=true;setMsg("smsg","جاري الحفظ في الشيت... استنى","warn");
   try{
-    const j=await api({action:"register",entries:q});
-    if(j.expired){localStorage.removeItem("tk");setMsg("smsg","انتهت الجلسة، ادخل تاني (الأسماء محفوظة)","warn");show("login");ROLE="supervisor";openLogin("supervisor")}
-    else if(j.ok){saveQ(Q().slice(q.length));
-      const dups=j.results.filter(r=>r.status==="dup").map(r=>r.name);
-      if(dups.length)setMsg("smsg","متسجل قبل كده النهارده: "+dups.join("، "),"warn")}
-  }catch(e){}
-  busy=false;
-}
-window.addEventListener("online",flush);setInterval(flush,20000);
+    const j=await api({action:"register",entries:[{year,name,ts:Date.now()}]});
+    if(j.expired){const keepName=name;setMsg("smsg","","");expired();return}
+    if(!j.ok||!j.results||!j.results[0]){setMsg("smsg","ماتسجلش! "+(j.message||"حصل خطأ")+". الاسم لسه مكتوب، دوس إرسال تاني","bad")}
+    else{const st=j.results[0].status;
+      if(st==="saved"){setMsg("smsg","✔ اتسجل في الشيت: "+name,"ok");$("name").value="";if(NAMES.indexOf(name)<0){NAMES.push(name);NAMES.sort();localStorage.setItem("n_"+year,JSON.stringify(NAMES));fill(NAMES)}}
+      else if(st==="dup"){setMsg("smsg","✔ الاسم موجود في الشيت النهارده بالفعل: "+name,"warn");$("name").value=""}
+      else setMsg("smsg","ماتسجلش في الشيت! الاسم لسه مكتوب، دوس إرسال تاني","bad")}
+  }catch(e){setMsg("smsg","ماتأكدش إن الاسم اتسجل (النت ضعيف). الاسم لسه مكتوب، دوس إرسال تاني","bad")}
+  b.disabled=false;pb.disabled=false;$("name").disabled=false;
+};
+$("todayPdf").onclick=async()=>{const b=$("todayPdf");b.disabled=true;setMsg("smsg","جاري تجهيز الكشف...","warn");
+  try{const j=await api({action:"todayPdf",year:YEAR});if(j.expired){expired();return}
+    if(!j.ok)setMsg("smsg",j.message||"حصل خطأ","bad");else await deliver("smsg",j.pdf,j.pdfName)}catch(e){setMsg("smsg","في مشكلة في الاتصال","bad")}
+  b.disabled=false};
 
-// ---- الدكتور ----
+// ---- تسليم الملفات ----
 function csvOf(rows){const e=s=>'"'+String(s).replace(/"/g,'""')+'"';return "\ufeff"+rows.map(r=>r.map(e).join(",")).join("\r\n")}
 function dayCsv(j){return csvOf([["م","الاسم","الوقت","الحالة","سجّله"]].concat(j.rows.map((r,i)=>[i+1,r.name,r.time,r.status,r.by||""])))}
 function termCsv(j){return csvOf([["التاريخ","اليوم","الفرقة","الاسم","الوقت","الحالة","سجّله"]].concat(j.flat.map(r=>[r.date,r.day,r.year,r.name,r.time,r.status,r.by||""])))}
-function wordHtml(h){return '<html xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl"><head><meta charset="utf-8"></head><body dir="rtl">'+h+'</body></html>'}
+function wordHtml(h){return '<html dir="rtl"><head><meta charset="utf-8"></head><body dir="rtl">'+h+'</body></html>'}
+function b64blob(b){const a=atob(b),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:"application/pdf"})}
 async function deliverFile(msgId,blob,name){
-  const a=$("dlA");a.href=URL.createObjectURL(blob);a.download=name;$("dl").classList.remove("hide");
-  if(DEMO){window.open(a.href,"_blank")}
-  setMsg(msgId,"الملف جاهز، لو ماتحملش دوس الزرار تحت","ok");
+  keep(90000);const a=$("dlA");a.href=URL.createObjectURL(blob);a.download=name;a.onclick=()=>keep(90000);$("dl").classList.remove("hide");
+  setMsg(msgId,"الملف جاهز","ok");
   const file=new File([blob],name,{type:blob.type});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name})}catch(e){}}
+  keep(5000);
 }
-function b64blob(b){const a=atob(b),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:DEMO?"text/html;charset=utf-8":"application/pdf"})}
-async function deliver(msgId,pdf,name){
-  let n=5;setMsg(msgId,"جاري تجهيز الكشف... انتظر "+n+" ثواني");
-  const iv=setInterval(()=>{if(--n>0)setMsg(msgId,"جاري تجهيز الكشف... انتظر "+n+" ثواني")},1000);
-  await new Promise(r=>setTimeout(r,1500));clearInterval(iv);
-  const blob=b64blob(pdf),file=new File([blob],name,{type:"application/pdf"});if(DEMO){window.open(URL.createObjectURL(blob),"_blank")}
-  const a=$("dlA");a.href=URL.createObjectURL(blob);a.download=name;$("dl").classList.remove("hide");
-  setMsg(msgId,"الكشف جاهز","ok");
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name})}catch(e){}}
-}
-function expired(){logout();alert("انتهت الجلسة، ادخل تاني")}
+async function deliver(msgId,pdf,name){await deliverFile(msgId,b64blob(pdf),name)}
+$("dlX").onclick=()=>$("dl").classList.add("hide");
+
+// ---- الدكتور ----
 let DY="",DD="";
-$("dyear").onchange=async()=>{DY=$("dyear").value;$("daysBox").classList.toggle("hide",!DY);if(!DY)return;
+const isAdm=()=>RL==="admin";
+$("dyearBtn").onclick=()=>pickYear(DY,y=>{DY=y;$("dyearTxt").textContent=y||"اختر";$("dyearBtn").classList.toggle("ph",!y);loadDays()});
+async function loadDays(){$("daysBox").classList.toggle("hide",!DY);if(!DY)return;
   $("daysList").textContent="جاري التحميل...";
-  const j=await api({action:"days",year:DY});if(j.expired)return expired();
+  let j;try{j=await api({action:"days",year:DY})}catch(e){$("daysList").textContent="في مشكلة في الاتصال";return}
+  if(j.expired)return expired();
   $("daysList").innerHTML="";
   if(!j.days.length){$("daysList").textContent="مفيش حضور متسجل لسه";return}
-  const adm=localStorage.getItem("role")==="admin";
-  $("hint").textContent=adm?"اضغط على اليوم لفتحه. للحذف أو التغيير أو التحميل: دوس على زرار ⋮ جنبه (أو ضغطة طويلة)":"";
-  j.days.forEach(x=>{const b=document.createElement("button");b.className="day";b.textContent=x.day+" "+x.date+"  (عدد: "+x.count+")";
-    b.style.userSelect="none";b.style.webkitUserSelect="none";b.style.webkitTouchCallout="none";b.style.touchAction="manipulation";
-    let tm=null,long=false,sx=0,sy=0;
-    const st=e=>{long=false;if(!adm)return;sx=e.clientX;sy=e.clientY;clearTimeout(tm);tm=setTimeout(()=>{long=true;if(navigator.vibrate)navigator.vibrate(40);openSheet(x)},500)};
-    const en=()=>clearTimeout(tm);
-    b.addEventListener("pointerdown",st);b.addEventListener("pointerup",en);b.addEventListener("pointercancel",en);b.addEventListener("pointerleave",en);
-    b.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-sx)>25||Math.abs(e.clientY-sy)>25)en()});
-    b.addEventListener("contextmenu",e=>{e.preventDefault();if(adm&&!long){long=true;openSheet(x)}});
-    b.onclick=()=>{if(long){long=false;return}openDay(x)};
-    if(adm){const w=document.createElement("div");w.style.cssText="display:flex;gap:6px;margin-top:8px";b.style.margin="0";b.style.flex="1";
-      const m=document.createElement("button");m.textContent="⋮";m.style.cssText="width:56px;margin:0;padding:12px;background:#3a3566;color:#fff;font-size:20px";m.onclick=()=>openSheet(x);
-      w.appendChild(b);w.appendChild(m);$("daysList").appendChild(w);return}
-    $("daysList").appendChild(b)});
-};
-async function openDay(x){const adm=localStorage.getItem("role")==="admin";$("delDay").classList.toggle("hide",!adm);$("adminOnly").classList.toggle("hide",!adm);DD=x.date;show("dayv");$("dayTitle").textContent=x.day+" "+x.date+" - الفرقة "+DY;setMsg("dmsg","");await loadDay()}
+  j.days.forEach(x=>{const w=document.createElement("div");w.className="day";
+    const b=document.createElement("button");b.className="btn sec";b.style.flex="1";b.textContent=x.day+" "+x.date+"  (عدد: "+x.count+")";b.onclick=()=>openDay(x);w.appendChild(b);
+    if(isAdm()){const m=document.createElement("button");m.className="btn sec";m.style.cssText="width:56px;flex:none;font-size:22px";m.textContent="⋮";m.onclick=()=>daySheet(x);w.appendChild(m)}
+    $("daysList").appendChild(w)})}
+async function openDay(x){$("adminOnly").classList.toggle("hide",!isAdm());DD=x.date;show("dayv");$("dayTitle").textContent=x.day+" "+x.date+" - الفرقة "+DY;setMsg("dmsg","");await loadDay()}
+$("dayBack").onclick=()=>{show("doc");loadDays()};
 let CUR=null;
 async function loadDay(){
-  const j=await api({action:"day",year:DY,date:DD});if(j.expired)return expired();CUR=j;
+  let j;try{j=await api({action:"day",year:DY,date:DD})}catch(e){setMsg("dmsg","في مشكلة في الاتصال","bad");return}
+  if(j.expired)return expired();CUR=j;
   const t=$("tbl");t.innerHTML="";const h=t.insertRow();["م","الاسم","الوقت","الحالة","سجّله",""].forEach(x=>{const c=document.createElement("th");c.textContent=x;h.appendChild(c)});
   j.rows.forEach((r,i)=>{const tr=t.insertRow();[i+1,r.name,r.time,r.status,r.by||"-"].forEach(x=>tr.insertCell().textContent=x);
-    const c=tr.insertCell();if(localStorage.getItem("role")!=="admin")return;
-    const e=document.createElement("button");e.className="mini";e.style.background="#3a3566";e.style.color="#fff";e.textContent="تعديل";
-    e.onclick=async()=>{const nn=prompt("الاسم:",r.name);if(nn===null)return;const nt=prompt("وقت الحضور (24 ساعة مثل 10:40 أو 13:15):",r.t24);if(nt===null)return;
-      const j2=await api({action:"edit",year:DY,date:DD,name:r.name,newName:nn,newTime:nt.trim()});if(j2.expired)return expired();setMsg("dmsg",j2.ok?"تم التعديل":(j2.message||"حصل خطأ"),j2.ok?"ok":"bad");loadDay()};
-    const b=document.createElement("button");b.className="mini";b.style.marginInlineStart="4px";b.textContent="حذف";
-    b.onclick=async()=>{if(!confirm("حذف "+r.name+" من اليوم ده؟"))return;await api({action:"del",year:DY,date:DD,name:r.name});loadDay()};c.appendChild(e);c.appendChild(b)});
+    const c=tr.insertCell();if(!isAdm())return;
+    const e=document.createElement("button");e.className="btn sec mini";e.textContent="تعديل";
+    e.onclick=()=>form("تعديل: "+r.name,[{k:"n",l:"الاسم",v:r.name},{k:"d",l:"تاريخ الحضور",t:"date",v:DD},{k:"t",l:"وقت الحضور",t:"time",v:r.t24}],"حفظ التعديل",async v=>{
+      if(!v.d)return"اختار التاريخ";if(!v.t)return"اختار الوقت";
+      const j2=await api({action:"edit",year:DY,date:DD,name:r.name,newName:v.n,newDate:v.d,newTime:v.t});if(j2.expired){expired();return null}
+      if(!j2.ok)return j2.message||"حصل خطأ";setMsg("dmsg","✔ التعديل اتحفظ في الشيت","ok");if(v.d!==DD){DD=v.d;$("dayTitle").textContent=DAYS[new Date(DD+"T12:00:00").getDay()]+" "+DD+" - الفرقة "+DY}loadDay();return null});
+    const b=document.createElement("button");b.className="btn red mini";b.style.marginInlineStart="4px";b.textContent="حذف";
+    b.onclick=()=>ask("حذف "+r.name+" من اليوم ده؟","حذف",async()=>{await api({action:"del",year:DY,date:DD,name:r.name});loadDay()});c.appendChild(e);c.appendChild(b)});
 }
-$("delDay").onclick=async()=>{if(!confirm("تمسح كل حضور اليوم ده؟"))return;await api({action:"delDay",year:DY,date:DD});show("doc");$("dyear").onchange()};
 $("addBtn").onclick=async()=>{const n=$("addName").value.trim();if(!n)return;
   const j=await api({action:"add",year:DY,date:DD,name:n,time:$("addTime").value||"09:00"});
   if(j.ok){$("addName").value="";setMsg("dmsg","تمت الإضافة","ok");loadDay()}else setMsg("dmsg",j.message||"حصل خطأ","bad")};
-async function dayFile(kind,year,date){const j=await api({action:"day",year,date});if(j.expired){expired();return null}
+async function dayFile(kind,year,date){const j=await api(kind==="pdf"?{action:"day",year,date,pdf:true}:kind==="doc"?{action:"day",year,date,html:true}:{action:"day",year,date});if(j.expired){expired();return null}
   const base="كشف-"+date+"-"+year;
   if(kind==="pdf")return{blob:b64blob(j.pdf),name:j.pdfName};
   if(kind==="xls")return{blob:new Blob([dayCsv(j)],{type:"text/csv;charset=utf-8"}),name:base+".csv"};
   return{blob:new Blob([wordHtml(j.html)],{type:"application/msword"}),name:base+".doc"}}
-$("pdfBtn").onclick=async()=>{$("pdfBtn").disabled=true;await loadDay();if(CUR)await deliver("dmsg",CUR.pdf,CUR.pdfName);$("pdfBtn").disabled=false};
-$("xlsBtn").onclick=async()=>{setMsg("dmsg","جاري التجهيز...");const f=await dayFile("xls",DY,DD);if(f)await deliverFile("dmsg",f.blob,f.name)};
-$("docBtn").onclick=async()=>{setMsg("dmsg","جاري التجهيز...");const f=await dayFile("doc",DY,DD);if(f)await deliverFile("dmsg",f.blob,f.name)};
-$("termBtn").onclick=async()=>{$("termBtn").disabled=true;setMsg("tmsg","جاري التجهيز...");
-  const j=await api({action:"all",year:DY});if(j.expired){$("termBtn").disabled=false;return expired()}
-  await deliver("tmsg",j.pdf,j.pdfName);$("termBtn").disabled=false};
-$("termX").onclick=async()=>{setMsg("tmsg","جاري التجهيز...");const j=await api({action:"all",year:DY});if(j.expired)return expired();await deliverFile("tmsg",new Blob([termCsv(j)],{type:"text/csv;charset=utf-8"}),"حضور-الترم-"+DY+".csv")};
-$("termW").onclick=async()=>{setMsg("tmsg","جاري التجهيز...");const j=await api({action:"all",year:DY});if(j.expired)return expired();await deliverFile("tmsg",new Blob([wordHtml(j.html)],{type:"application/msword"}),"حضور-الترم-"+DY+".doc")};
-// تحديد يوم (ضغطة طويلة)
-let SEL=null;
-function openSheet(x){SEL=x;$("shT").textContent="تم التحديد: "+x.day+" "+x.date;$("sheet").classList.remove("hide")}
-$("shClose").onclick=()=>$("sheet").classList.add("hide");
-$("shOpen").onclick=()=>{$("sheet").classList.add("hide");openDay(SEL)};
-$("shDel").onclick=async()=>{if(!confirm("تمسح كل حضور "+SEL.date+" ؟"))return;const j=await api({action:"delDay",year:DY,date:SEL.date});$("sheet").classList.add("hide");if(j.expired)return expired();$("dyear").onchange()};
-$("shMove").onclick=async()=>{const nd=prompt("التاريخ الجديد (سنة-شهر-يوم مثل 2026-12-01):",SEL.date);if(!nd)return;
-  const j=await api({action:"moveDay",year:DY,date:SEL.date,newDate:nd.trim()});if(j.expired)return expired();$("sheet").classList.add("hide");if(!j.ok)alert(j.message||"حصل خطأ");$("dyear").onchange()};
-async function shDl(kind){setMsg("tmsg","جاري التجهيز...");$("sheet").classList.add("hide");const f=await dayFile(kind,DY,SEL.date);if(!f)return;
-  if(kind==="pdf"){await deliverBlobPdf("tmsg",f)}else await deliverFile("tmsg",f.blob,f.name)}
-async function deliverBlobPdf(m,f){await deliverFile(m,f.blob,f.name)}
-$("shPdf").onclick=()=>shDl("pdf");$("shX").onclick=()=>shDl("xls");$("shW").onclick=()=>shDl("doc");
-$("newDayBtn").onclick=()=>{const v=$("newDay").value,y=$("dyear").value;if(!y){alert("اختار الفرقة الأول");return}if(!v){alert("اختار التاريخ");return}
-  const dt=new Date(v+"T12:00:00");openDay({date:v,day:days[dt.getDay()],count:0})};
+async function dl(kind,msg,year,date){setMsg(msg,"جاري التجهيز...","warn");try{const f=await dayFile(kind,year,date);if(f)await deliverFile(msg,f.blob,f.name)}catch(e){setMsg(msg,"في مشكلة في الاتصال","bad")}}
+$("pdfBtn").onclick=()=>dl("pdf","dmsg",DY,DD);$("xlsBtn").onclick=()=>dl("xls","dmsg",DY,DD);$("docBtn").onclick=()=>dl("doc","dmsg",DY,DD);
+async function term(kind){setMsg("tmsg","جاري التجهيز...","warn");try{
+  const j=await api(kind==="pdf"?{action:"all",year:DY,pdf:true}:kind==="doc"?{action:"all",year:DY,html:true}:{action:"all",year:DY,flat:true});if(j.expired)return expired();
+  if(kind==="pdf")await deliver("tmsg",j.pdf,j.pdfName);
+  else if(kind==="xls")await deliverFile("tmsg",new Blob([termCsv(j)],{type:"text/csv;charset=utf-8"}),"حضور-الترم-"+DY+".csv");
+  else await deliverFile("tmsg",new Blob([wordHtml(j.html)],{type:"application/msword"}),"حضور-الترم-"+DY+".doc")}catch(e){setMsg("tmsg","في مشكلة في الاتصال","bad")}}
+$("termBtn").onclick=()=>term("pdf");$("termX").onclick=()=>term("xls");$("termW").onclick=()=>term("doc");
+function daySheet(x){openSheet(s=>{const h=document.createElement("h2");h.textContent=x.day+" "+x.date;s.appendChild(h);
+  sheetBtn(s,"فتح","main",()=>{closeSheet();openDay(x)});
+  sheetBtn(s,"تغيير التاريخ","sec",()=>form("تغيير تاريخ اليوم",[{k:"d",l:"التاريخ الجديد",t:"date",v:x.date}],"حفظ",async v=>{if(!v.d)return"اختار التاريخ";
+    const j=await api({action:"moveDay",year:DY,date:x.date,newDate:v.d});if(j.expired){expired();return null}if(!j.ok)return j.message||"حصل خطأ";loadDays();return null}));
+  sheetBtn(s,"تحميل PDF","sec",()=>{closeSheet();dl("pdf","tmsg",DY,x.date)});
+  sheetBtn(s,"تحميل Excel","sec",()=>{closeSheet();dl("xls","tmsg",DY,x.date)});
+  sheetBtn(s,"تحميل Word","sec",()=>{closeSheet();dl("doc","tmsg",DY,x.date)});
+  sheetBtn(s,"حذف اليوم","red",()=>ask("تمسح كل حضور "+x.date+" ؟","حذف اليوم كله",async()=>{const j=await api({action:"delDay",year:DY,date:x.date});if(j.expired)return expired();loadDays()}));
+  sheetBtn(s,"إلغاء","sec",closeSheet)})}
+$("newDayBtn").onclick=()=>{const v=$("newDay").value;if(!DY){alert("اختار الفرقة الأول");return}if(!v){alert("اختار التاريخ");return}
+  const dt=new Date(v+"T12:00:00");openDay({date:v,day:DAYS[dt.getDay()],count:0})};
 
 // ---- إعداد الأدمن وإدارة الحسابات ----
 $("sbtn").onclick=async()=>{const j=await api({action:"setupAdmin",username:$("su").value,password:$("sp").value});
   setMsg("smsg2",j.message,j.ok?"ok":"bad");if(j.ok){$("sp").value="";setTimeout(()=>openLogin("admin"),800)}};
-$("admBtn").onclick=async()=>{show("adm");setMsg("amsg","");const j=await api({action:"adminInfo"});if(j.expired)return expired();
-  $("ainfo").textContent="المشرف الحالي: "+(j.supervisor||"لسه مفيش")+" | الدكتور: "+(j.doctor||"لسه معملش حساب")+" | كود الدعوة: "+(j.invite||"لسه مفيش")};
-$("asup").onclick=async()=>{const j=await api({action:"setSupervisor",username:$("au").value,password:$("ap").value});setMsg("amsg",j.message,j.ok?"ok":"bad");if(j.ok){$("ap").value="";$("admBtn").onclick()}};
-$("asdoc").onclick=async()=>{const j=await api({action:"setDoctor",username:$("adu").value,password:$("adp").value});setMsg("amsg",j.message,j.ok?"ok":"bad");if(j.ok){$("adp").value="";$("admBtn").onclick()}};
-$("ainv").onclick=async()=>{const j=await api({action:"setInvite",code:$("ac").value});setMsg("amsg",j.message,j.ok?"ok":"bad");if(j.ok)$("admBtn").onclick()};
-$("adoc").onclick=async()=>{if(!confirm("تمسح حساب الدكتور؟"))return;const j=await api({action:"resetDoctor"});setMsg("amsg",j.message,j.ok?"ok":"bad");$("admBtn").onclick()};
-(async function(){try{const j=await api({action:"status"});if(j.ok&&!j.hasAdmin){show("setup")}}catch(e){}})();
-
-// فتح تلقائي لو الجلسة لسه شغالة
-(function(){const r=localStorage.getItem("role"),t=localStorage.getItem("tk");if(t&&r){enterRole(r)}})();
+function acct(box,role,title,name){box.innerHTML="";const h=document.createElement("div");h.innerHTML="<b></b>: <span></span>";h.firstChild.textContent=title;h.lastChild.textContent=name||"لسه مفيش حساب";box.appendChild(h);
+  const r=document.createElement("div");r.className="row";r.style.marginTop="10px";
+  const e=document.createElement("button");e.className="btn sec mini";e.style.padding="10px";e.textContent=name?"تعديل / باسورد جديد":"إنشاء";
+  e.onclick=()=>form((name?"تعديل ":"إنشاء ")+title,[{k:"u",l:"اليوزر",v:name||""},{k:"p",l:name?"باسورد جديد (سيبه فاضي لو مش هتغيره)":"الباسورد (6 حروف على الأقل)",t:"text"}],"حفظ",async v=>{
+    const j=await api({action:"editUser",role,username:v.u,password:v.p});if(j.expired){expired();return null}if(!j.ok)return j.message||"حصل خطأ";setMsg("amsg","✔ "+j.message,"ok");loadAdm();return null});
+  r.appendChild(e);
+  if(name){const d=document.createElement("button");d.className="btn red mini";d.style.padding="10px";d.textContent=role==="doctor"?"مسح (يسجل من الأول)":"مسح الحساب";
+    d.onclick=()=>ask("تمسح "+title+" «"+name+"»؟","مسح",async()=>{const j=await api({action:"delUser",role});if(j.expired)return expired();setMsg("amsg",j.ok?"✔ "+j.message:(j.message||"حصل خطأ"),j.ok?"ok":"bad");loadAdm()});r.appendChild(d)}
+  box.appendChild(r)}
+async function loadAdm(){const j=await api({action:"adminInfo"});if(j.expired)return expired();
+  acct($("accSup"),"supervisor","المشرف",j.supervisor);acct($("accDoc"),"doctor","الدكتور",j.doctor);$("ac").value=j.invite||""}
+$("admBtn").onclick=()=>{show("adm");setMsg("amsg","");loadAdm()};
+$("admBack").onclick=()=>show("doc");
+$("ainv").onclick=async()=>{const j=await api({action:"setInvite",code:$("ac").value});setMsg("amsg",j.message,j.ok?"ok":"bad")};
+(async function(){try{const j=await api({action:"status"},8000);if(j.ok&&!j.hasAdmin){show("setup")}}catch(e){}})();
 </script>
 </body>
 </html>
