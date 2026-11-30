@@ -54,6 +54,9 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}td,th{b
 .day{display:flex;gap:8px;margin-top:10px}.day .btn{margin:0;text-align:right;font-size:16px}
 .acct{margin-top:12px;padding:16px}.acct b{color:var(--c)}
 a.wa{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px 16px;border-radius:14px;background:#25d366;color:#04200f;font-weight:800;text-decoration:none}
+.net{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.net .box{background:#1a1c36f2;border:2px solid #f97360;border-radius:18px;padding:20px 26px;font-size:19px;font-weight:800;color:#fff;box-shadow:0 10px 40px #000b;text-align:center;max-width:86vw;line-height:1.6}
+.net.warn .box{border-color:#fbbf24}
 </style>
 </head>
 <body>
@@ -168,17 +171,34 @@ a.wa{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px
 <div id="ov" class="ov hide"><div class="sheet" id="sheet"></div></div>
 <div id="dl" class="ov hide" style="align-items:center"><div class="glass" style="width:86%;max-width:360px;text-align:center"><h2>الملف جاهز</h2><a class="btn" id="dlA" style="text-decoration:none">فتح / تحميل الملف</a><button class="btn sec" id="dlX">إغلاق</button></div></div>
 
+<div id="net" class="net hide"><div class="box" id="netTxt"></div></div>
+
 <script>
 const URL_API="https://script.google.com/macros/s/AKfycbyzJTQa1dWhZeLS9eXCwF3GO_n7FmMeusb7bg5gVLZ67gm1eKkhh7Y8M65P7pJedf-Flw/exec";
 const ADMIN_WA="201028381565";
 const $=id=>document.getElementById(id);
 const VIEWS=["home","roles","login","sup","doc","dayv","setup","adm"];
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-let TK="",RL="",KEEP=0;           // الجلسة في الذاكرة بس: تتمسح لما التطبيق يطلع من الخلفية
+let TK="",RL="",KEEP=0;           // نسخة 7.1: الجلسة محفوظة 60 ثانية بس من آخر نشاط
+const SESS_KEY="sess";
+function saveSess(){if(!TK)return;try{localStorage.setItem(SESS_KEY,JSON.stringify({t:TK,r:RL,at:Date.now()}))}catch(e){}}
+function clearSess(){try{localStorage.removeItem(SESS_KEY)}catch(e){}}
+function readSess(){try{const s=JSON.parse(localStorage.getItem(SESS_KEY)||"null");return s&&s.t?s:null}catch(e){return null}}
+function checkSess(){if(!TK)return;if(Date.now()<=KEEP)return;const s=readSess();if(!s||Date.now()-s.at>60000)resetAll()}
+// ---- رسائل النت في نص الشاشة ----
+let slowT=null,slowOn=false;
+function netShow(txt,warn){$("netTxt").textContent=txt;$("net").classList.toggle("warn",!!warn);$("net").classList.remove("hide")}
+function netSync(){if(!navigator.onLine){netShow("مفيش اتصال بالإنترنت — استنى لما النت يرجع");return}
+  if(slowOn){netShow("لحظة من فضلك، النت عندك ضعيف...","warn");return}
+  $("net").classList.add("hide");slowOn=false}
+window.addEventListener("offline",netSync);
+window.addEventListener("online",netSync);
 function show(v){closeSheet();VIEWS.forEach(x=>$(x).classList.add("hide"));$(v).classList.remove("hide");window.scrollTo(0,0)}
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
 async function api(o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||25000);
-  try{const r=await fetch(URL_API,{method:"POST",body:JSON.stringify(Object.assign({token:TK},o)),signal:c.signal,redirect:"follow"});return await r.json()}finally{clearTimeout(t)}}
+  slowT=setTimeout(()=>{slowOn=true;netSync()},5000);
+  try{const r=await fetch(URL_API,{method:"POST",body:JSON.stringify(Object.assign({token:TK},o)),signal:c.signal,redirect:"follow"});const j=await r.json();if(TK)saveSess();return j}
+  finally{clearTimeout(t);clearTimeout(slowT);slowOn=false;netSync()}}
 function setMsg(id,t,c){$(id).className="msg "+(c||"");$(id).textContent=t}
 $("today").textContent=new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 
@@ -224,19 +244,19 @@ $("loginBtn").onclick=async()=>{
     }else{
       const j=await api({action:"login",role:ROLE,username:$("user").value,password:$("pass").value});
       if(!j.ok){setMsg("lmsg",j.message,"bad")}
-      else{TK=j.token;RL=j.role;$("pass").value="";enterRole(j.role)}
+      else{TK=j.token;RL=j.role;saveSess();$("pass").value="";enterRole(j.role)}
     }
   }catch(e){setMsg("lmsg","في مشكلة في الاتصال","bad")}
   $("loginBtn").disabled=false;
 };
-function resetAll(){TK="";RL="";YEAR="";DY="";DD="";$("name").value="";setMsg("smsg","");setMsg("dmsg","");setMsg("tmsg","");
+function resetAll(){clearSess();TK="";RL="";YEAR="";DY="";DD="";$("name").value="";setMsg("smsg","");setMsg("dmsg","");setMsg("tmsg","");
   $("yearTxt").textContent="اختر";$("yearBtn").classList.add("ph");$("nameBox").classList.add("hide");
   $("dyearTxt").textContent="اختر";$("dyearBtn").classList.add("ph");$("daysBox").classList.add("hide");$("dl").classList.add("hide");show("home")}
 function enterRole(r){if(r==="supervisor"){show("sup")}else{const a=r==="admin";$("hello").textContent=a?"صباح الفل يا حمو":"أهلاً بحضرتك يا دكتور";$("admBtn").classList.toggle("hide",!a);$("addDayBox").classList.toggle("hide",!a);show("doc")}}
 $("supOut").onclick=resetAll;$("docOut").onclick=resetAll;
-// أول ما التطبيق يروح الخلفية: الجلسة تتقفل ويرجع للبداية (إلا وقت مشاركة/تحميل ملف)
-function leaving(){if(TK&&Date.now()>KEEP)resetAll()}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")leaving()});
+// الخلفية: الجلسة بتفضل محفوظة 60 ثانية بس من آخر نشاط، وبعدها بتتقفل (إلا وقت مشاركة/تحميل ملف)
+function leaving(){if(TK)saveSess()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")leaving();else checkSess()});
 window.addEventListener("pagehide",leaving);
 function keep(ms){KEEP=Date.now()+ms}
 function expired(){resetAll();alert("انتهت الجلسة، ادخل تاني")}
@@ -359,6 +379,9 @@ async function loadAdm(){const j=await api({action:"adminInfo"});if(j.expired)re
 $("admBtn").onclick=()=>{show("adm");setMsg("amsg","");loadAdm()};
 $("admBack").onclick=()=>show("doc");
 $("ainv").onclick=async()=>{const j=await api({action:"setInvite",code:$("ac").value});setMsg("amsg",j.message,j.ok?"ok":"bad")};
+// استرجاع الجلسة لو لسه معدّاش عليها 60 ثانية + حالة النت أول ما الصفحة تفتح
+netSync();
+(function(){const s=readSess();if(s&&Date.now()-s.at<=60000){TK=s.t;RL=s.r;enterRole(s.r)}})();
 (async function(){try{const j=await api({action:"status"},8000);if(j.ok&&!j.hasAdmin){show("setup")}}catch(e){}})();
 </script>
 </body>
