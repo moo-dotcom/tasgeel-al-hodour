@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>/* نسخة 7.2: كسر الإطار — الصفحة ماتتعرضش جوه iframe من أي موقع (حماية من Clickjacking).
+   فحص Origin من السيرفر مستحيل في Apps Script (doPost مابيشوفش هيدرز الطلب أصلًا) — راجع CHANGES-v8.md. */
+if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d1f">
@@ -149,7 +152,7 @@ a.wa{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px
   <h1 style="margin-top:26px;font-size:24px">إعداد أول مرة: حساب الأدمن</h1>
   <p class="sub">اكتب اليوزر والباسورد بتوعك. الصفحة دي بتظهر مرة واحدة بس.</p>
   <label>اليوزر</label><input id="su" autocapitalize="off">
-  <label>الباسورد (6 حروف على الأقل)</label><input id="sp" type="password">
+  <label>الباسورد (8 حروف على الأقل)</label><input id="sp" type="password">
   <button class="btn" id="sbtn">إنشاء الحساب</button>
   <div class="msg" id="smsg2"></div>
 </div>
@@ -175,7 +178,7 @@ a.wa{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px
 
 <script>
 const URL_API="https://script.google.com/macros/s/AKfycbyzJTQa1dWhZeLS9eXCwF3GO_n7FmMeusb7bg5gVLZ67gm1eKkhh7Y8M65P7pJedf-Flw/exec";
-const ADMIN_WA="201028381565";
+let ADMIN_WA=""; // نسخة 7.2: رقم واتساب الأدمن بيجي من السيرفر (Script Properties) مش مكتوب في الكود
 const $=id=>document.getElementById(id);
 const VIEWS=["home","roles","login","sup","doc","dayv","setup","adm"];
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
@@ -193,7 +196,19 @@ function netSync(){if(!navigator.onLine){netShow("مفيش اتصال بالإن
   $("net").classList.add("hide");slowOn=false}
 window.addEventListener("offline",netSync);
 window.addEventListener("online",netSync);
-function show(v){closeSheet();VIEWS.forEach(x=>$(x).classList.add("hide"));$(v).classList.remove("hide");window.scrollTo(0,0)}
+// ---- التنقل بين الشاشات + زرار الرجوع في الموبايل (نسخة 7.2) ----
+// كل شاشة بتتسجل في تاريخ المتصفح: زرار الرجوع بيرجع للشاشة اللي قبلها بدل ما يخرج من الموقع.
+// أول شاشة (home) هي بداية التاريخ — الرجوع منها بيخرج عادي (السلوك الطبيعي).
+let NAV_CUR="home";
+try{history.replaceState({view:"home"},"")}catch(e){}
+function show(v,push){closeSheet();VIEWS.forEach(x=>$(x).classList.add("hide"));$(v).classList.remove("hide");window.scrollTo(0,0);
+  if(push===false){NAV_CUR=v;return}
+  if(v===NAV_CUR)return;
+  try{history.pushState({view:v},"")}catch(e){}
+  NAV_CUR=v}
+window.addEventListener("popstate",function(e){let v=(e.state&&e.state.view)||"home";
+  if(!TK&&["sup","doc","dayv","adm"].indexOf(v)>=0)v="home"; // من غير جلسة مفيش رجوع لشاشات الدخول
+  show(v,false)});
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
 async function api(o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||25000);
   slowT=setTimeout(()=>{slowOn=true;netSync()},5000);
@@ -228,7 +243,7 @@ $("rDoc").onclick=()=>openLogin("doctor");
 function openLogin(r){ROLE=r;SIGN=false;$("user").value="";$("pass").value="";setMsg("lmsg","");$("forgotBox").classList.add("hide");
   const who=r==="supervisor"?"المشرف":"الدكتور";
   $("loginTitle").textContent=r==="supervisor"?"دخول المشرف":r==="doctor"?"دخول الدكتور":"دخول الأدمن";
-  $("toggleSign").classList.toggle("hide",r!=="doctor");$("forgot").classList.toggle("hide",r==="admin");
+  $("toggleSign").classList.toggle("hide",r!=="doctor");$("forgot").classList.toggle("hide",r==="admin"||!ADMIN_WA);
   $("waLink").href="https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent("السلام عليكم، أنا "+who+" في موقع تسجيل الحضور (مؤسسة مصر المستقبل) ونسيت كلمة السر. ممكن تغيرلي الباسورد؟");
   applySign();show("login")}
 $("forgot").onclick=()=>$("forgotBox").classList.toggle("hide");
@@ -249,7 +264,11 @@ $("loginBtn").onclick=async()=>{
   }catch(e){setMsg("lmsg","في مشكلة في الاتصال","bad")}
   $("loginBtn").disabled=false;
 };
-function resetAll(){clearSess();TK="";RL="";YEAR="";DY="";DD="";$("name").value="";setMsg("smsg","");setMsg("dmsg","");setMsg("tmsg","");
+function resetAll(){
+  // نسخة 7.2: خروج حقيقي من السيرفر — امسح التوكن من الـ Cache قبل ما نمسح المتصفح.
+  // best-effort: مابنستناش الرد ومابنوقفش لو فشل (fetch خام مش api() عشان api بيعيد حفظ الجلسة).
+  if(TK){const t=TK;try{fetch(URL_API,{method:"POST",body:JSON.stringify({action:"logout",token:t})}).catch(function(){})}catch(e){}}
+  clearSess();TK="";RL="";YEAR="";DY="";DD="";$("name").value="";setMsg("smsg","");setMsg("dmsg","");setMsg("tmsg","");
   $("yearTxt").textContent="اختر";$("yearBtn").classList.add("ph");$("nameBox").classList.add("hide");
   $("dyearTxt").textContent="اختر";$("dyearBtn").classList.add("ph");$("daysBox").classList.add("hide");$("dl").classList.add("hide");show("home")}
 function enterRole(r){if(r==="supervisor"){show("sup")}else{const a=r==="admin";$("hello").textContent=a?"صباح الفل يا حمو":"أهلاً بحضرتك يا دكتور";$("admBtn").classList.toggle("hide",!a);$("addDayBox").classList.toggle("hide",!a);show("doc")}}
@@ -288,7 +307,10 @@ $("todayPdf").onclick=async()=>{const b=$("todayPdf");b.disabled=true;setMsg("sm
   b.disabled=false};
 
 // ---- تسليم الملفات ----
-function csvOf(rows){const e=s=>'"'+String(s).replace(/"/g,'""')+'"';return "\ufeff"+rows.map(r=>r.map(e).join(",")).join("\r\n")}
+function csvOf(rows){const e=s=>{let v=String(s);
+  // نسخة 7.2: تحييد حقن الفورمولات في Excel — قيمة بتبدأ بـ = أو + أو - أو @ (أو مسافة/تاب قبلها) تتسبق بـ '
+  if(/^[ \t]*[=+\-@]/.test(v))v="'"+v;
+  return '"'+v.replace(/"/g,'""')+'"'};return "\ufeff"+rows.map(r=>r.map(e).join(",")).join("\r\n")}
 function dayCsv(j){return csvOf([["م","الاسم","الوقت","الحالة","سجّله"]].concat(j.rows.map((r,i)=>[i+1,r.name,r.time,r.status,r.by||""])))}
 function termCsv(j){return csvOf([["التاريخ","اليوم","الفرقة","الاسم","الوقت","الحالة","سجّله"]].concat(j.flat.map(r=>[r.date,r.day,r.year,r.name,r.time,r.status,r.by||""])))}
 function wordHtml(h){return '<html dir="rtl"><head><meta charset="utf-8"></head><body dir="rtl">'+h+'</body></html>'}
@@ -368,7 +390,7 @@ $("sbtn").onclick=async()=>{const j=await api({action:"setupAdmin",username:$("s
 function acct(box,role,title,name){box.innerHTML="";const h=document.createElement("div");h.innerHTML="<b></b>: <span></span>";h.firstChild.textContent=title;h.lastChild.textContent=name||"لسه مفيش حساب";box.appendChild(h);
   const r=document.createElement("div");r.className="row";r.style.marginTop="10px";
   const e=document.createElement("button");e.className="btn sec mini";e.style.padding="10px";e.textContent=name?"تعديل / باسورد جديد":"إنشاء";
-  e.onclick=()=>form((name?"تعديل ":"إنشاء ")+title,[{k:"u",l:"اليوزر",v:name||""},{k:"p",l:name?"باسورد جديد (سيبه فاضي لو مش هتغيره)":"الباسورد (6 حروف على الأقل)",t:"text"}],"حفظ",async v=>{
+  e.onclick=()=>form((name?"تعديل ":"إنشاء ")+title,[{k:"u",l:"اليوزر",v:name||""},{k:"p",l:name?"باسورد جديد (سيبه فاضي لو مش هتغيره)":"الباسورد (8 حروف على الأقل)",t:"text"}],"حفظ",async v=>{
     const j=await api({action:"editUser",role,username:v.u,password:v.p});if(j.expired){expired();return null}if(!j.ok)return j.message||"حصل خطأ";setMsg("amsg","✔ "+j.message,"ok");loadAdm();return null});
   r.appendChild(e);
   if(name){const d=document.createElement("button");d.className="btn red mini";d.style.padding="10px";d.textContent=role==="doctor"?"مسح (يسجل من الأول)":"مسح الحساب";
@@ -382,7 +404,7 @@ $("ainv").onclick=async()=>{const j=await api({action:"setInvite",code:$("ac").v
 // استرجاع الجلسة لو لسه معدّاش عليها 60 ثانية + حالة النت أول ما الصفحة تفتح
 netSync();
 (function(){const s=readSess();if(s&&Date.now()-s.at<=60000){TK=s.t;RL=s.r;enterRole(s.r)}})();
-(async function(){try{const j=await api({action:"status"},8000);if(j.ok&&!j.hasAdmin){show("setup")}}catch(e){}})();
+(async function(){try{const j=await api({action:"status"},8000);if(j.ok){ADMIN_WA=j.adminWa||"";if(!j.hasAdmin)show("setup")}}catch(e){}})();
 </script>
 </body>
 </html>
